@@ -1,3 +1,5 @@
+Optimizations for TimeLord
+
 Running a TimeLord is optional (default is disabled). Not needed to run a fully functional node.
 
 Blockchain, as a whole, need at least one active timelord to move forward. A few more, spread around, is preferred for redundancy and security.
@@ -10,6 +12,7 @@ No more is needed. Standard Windows binaries and Linux compile gives good perfor
 
 I want to run a fast timelord:
 * Use Linux (Clang15) or Windows
+* Compile with [AVX baseline](#optimize-source-code-avx-vs-sse42)
 * Have a GPU/iGPU verify VDF
 * Clock CPU as high as possible
 
@@ -64,7 +67,7 @@ _NOTE: Optimize and overclock at your own risk._
 **GPU:** Nvidia GT 1030 2GB (GP108)<br>
 **OS:** Windows 10 (22H2)<br>
 **OS:** Ubuntu 23.04 (Lunar Lobster)<br>
-**mmx-node:** v0.10.7 (pre-release)
+**mmx-node:** v0.10.7 (pre-release + [AVX](#optimize-source-code-avx-vs-sse42))
 
 Most instructions below are transferable to AMD.
 
@@ -80,25 +83,25 @@ To make it easier to measure own improvements, baseline numbers, compare with ot
 
 In this case the Intel 13th-gen has been all-core locked to 5.0 GHz (could be lower, not important). Hyperthreading and E-cores disabled (more on that [later](#optimize-cpu-speed)). Makes optimization measurements easier and controlled.
 
-Intel 13th-gen (default binaries/compile):
+Intel 13th-gen (v0.10.7 pre-release + [AVX](#optimize-source-code-avx-vs-sse42)):
 
 | Environment | Measured | Locked Speed | Measured Per Unit |
 | :--- | :--- | :--- | :--- |
-| Windows/VC++ | 35.07 MH/s | /50 (5.0 GHz) | **0.701** MH/s/0.1GHz |
-| Ubuntu/Clang15 | 34.95 MH/s | /50 (5.0 GHz) | **0.699** MH/s/0.1GHz |
-| Ubuntu/gcc12 | 34.46 MH/s | /50 (5.0 GHz) | **0.689** MH/s/0.1GHz |
+| Windows/VC++ | 35.31 MH/s | /50 (5.0 GHz) | **0.706** MH/s/0.1GHz |
+| Ubuntu/Clang15 | 35.27 MH/s | /50 (5.0 GHz) | **0.705** MH/s/0.1GHz |
+| Ubuntu/gcc12 | 34.97 MH/s | /50 (5.0 GHz) | **0.699** MH/s/0.1GHz |
 
-These numbers represent absolute speed per 0.1 GHz, given the environment and tuning. Easy to compare against yourself or others. Top speed after that is dependent on how high you can clock 3x CPU cores (more on that [later](#optimize-cpu-speed)). In this case, 3x cores stable at **6.0** GHz, would give a timelord speed of ~**42.0** MH/s.
+These numbers represent absolute speed per 0.1 GHz, given the environment and tuning. Easy to compare against yourself or others. Top speed after that is dependent on how high you can clock 3x CPU cores (more on that [later](#optimize-cpu-speed)). In this case, 3x cores stable at **6.0** GHz, would give a timelord speed of ~**42.3** MH/s.
 
 As a sidenote. Numbers from 12th-gen Intel gives exact same performance per 0.1 GHz. Basically, no IPC (instructions per clock) uplift for SHA extensions between them (for this specific use-case). But 13th-gen have potential to clock higher.
 
 When it comes to AMD, testing in community looks to have latest Ryzen series at ~**0.755** MH/s/0.1GHz. Giving AMD the edge per 0.1 GHz vs. Intel who often can clock higher. In the end, an overclocking race.
 
-Fastest timelord speeds observed on testnets (as of Jun2023):
+Fastest timelord speeds observed on testnets (as of Jul2023):
 
 | Continuous | Peak |
 | :--- | :--- |
-| ~**42.8** MH/s | ~**43.5** MH/s |
+| ~**43.1** MH/s | ~**43.5** MH/s |
 
 ### Windows or Linux
 
@@ -116,7 +119,7 @@ Let it run for a while. Check average speed in NODE / LOG / TIMELORD tab in WebG
 
 | Environment | Measured | Locked Speed | Measured Per Unit |
 | :--- | :--- | :--- | :--- |
-| Ubuntu/gcc12 | 34.46 MH/s | /50 (5.0 GHz) | **0.689** MH/s/0.1GHz |
+| Ubuntu/gcc12 | 34.36 MH/s | /50 (5.0 GHz) | **0.687** MH/s/0.1GHz |
 
 ### Optimize: Compiler
 
@@ -146,9 +149,9 @@ Default Clang15 compile (`./make_devel.sh`):
 
 | Environment | Measured | Locked Speed | Measured Per Unit |
 | :--- | :--- | :--- | :--- |
-| Ubuntu/Clang15 | 34.95 MH/s | /50 (5.0 GHz) | **0.699** MH/s/0.1GHz |
+| Ubuntu/Clang15 | 34.80 MH/s | /50 (5.0 GHz) | **0.696** MH/s/0.1GHz |
 
-Small, but noticeable jump from gcc12's **0.689** MH/s/0.1GHz.
+Small, but noticeable jump from gcc12's **0.687** MH/s/0.1GHz.
 
 ### Optimize: Compiler options
 
@@ -174,9 +177,37 @@ That part of source code is already written to be fast when translated to binary
 
 Several iterations were made for it to end up like that. Still, this is the place to adjust source code if you think there is a way to optimize it even more.
 
+### Optimize: Source code (AVX vs SSE4.2)
+
+Current default compile combines the usage of SHA extensions and SSE4.2 instructions. Raising the SSE4.2 baseline to AVX instructions gives about ~1% boost on 13th-gen Intel. Has to do with compiler using identical AVX versions of certain SSE4.2 instructions. Though, on 11th-gen Intel this looks to degrade performance (better with SSE4.2).
+
+To implement AVX vs SSE4.2 baseline (`./CMakeLists.txt`):
+
+Change `-msse4.2` to `-mavx` on two lines (Linux compile part):
+```
+set_source_files_properties(src/sha256_ni.cpp PROPERTIES COMPILE_FLAGS "-mavx -msha")
+set_source_files_properties(src/sha256_ni_rec.cpp PROPERTIES COMPILE_FLAGS "-mavx -msha")
+```
+
+Add two lines (Windows compile part):
+```
+set_source_files_properties(src/sha256_ni.cpp PROPERTIES COMPILE_FLAGS "/arch:AVX")
+set_source_files_properties(src/sha256_ni_rec.cpp PROPERTIES COMPILE_FLAGS "/arch:AVX")
+```
+
+Easier to see location in closed [PR#210](https://github.com/madMAx43v3r/mmx-node/pull/210/files) request.
+
+Small, but real jump from Clang15's **0.696** MH/s/0.1GHz.
+
+| Environment | Measured | Locked Speed | Measured Per Unit |
+| :--- | :--- | :--- | :--- |
+| Ubuntu/Clang15 | 35.27 MH/s | /50 (5.0 GHz) | **0.705** MH/s/0.1GHz |
+
+_NOTE: For now, official releases have SSE4.2 as baseline._
+
 ### Optimize: CPU speed
 
-At this stage we know what to expect for each 0.1 GHz, **0.699** MH/s. All testing we have observed have given linear increase, given CPU GHz. Now it is time to clock CPU as high as possible.
+At this stage we know what to expect for each 0.1 GHz, **0.705** MH/s. All testing we have observed have given linear increase, given CPU GHz. Now it is time to clock CPU as high as possible.
 
 _NOTE: Optimize and overclock at your own risk._
 
