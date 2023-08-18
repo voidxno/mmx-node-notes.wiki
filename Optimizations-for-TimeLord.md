@@ -1,5 +1,3 @@
-Optimizations for TimeLord
-
 Running a TimeLord is optional (default is disabled). Not needed to run a fully functional node.
 
 Blockchain, as a whole, need at least one active timelord to move forward. A few more, spread around, is preferred for redundancy and security.
