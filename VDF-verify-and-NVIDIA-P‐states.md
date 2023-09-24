@@ -62,4 +62,4 @@ Registry entry usually not present. Needs reboot to become active. Small bonus, 
 
 ## Feedback
 
-Other ideas or findings. Share on [`#vdf-verifications`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
+Other ideas or findings. Share on [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
