@@ -2,7 +2,7 @@ Most MMX nodes verify VDF streams using GPU compute (OpenCL). Recommended to tak
 
 _NOTE: Optimize and overclock at your own risk._
 
-# TLDR;
+## TLDR;
 
 - Verify VDF calculations runs slow on GPU in low-performance state
 - Versus running fast in high-performance state
@@ -10,7 +10,7 @@ _NOTE: Optimize and overclock at your own risk._
 - Imperfect [workaround](#workaround) forcing always-on high-performance state
 - Does not equal max power usage (W) at idle, but ready at high MHz/V
 
-# Case
+## Case
 
 **GPU:** Nvidia GT 1030 2GB (GP108)\
 **OS:** Windows 10 (22H2)\
@@ -20,7 +20,7 @@ Setup above got double VDF verify times (>5sec) because GPU ran compute job in l
 
 Looks to be very specific conditions. Low graphical load on GPU, nearly asleep, and only VDF verify compute job every 10sec (block/height). Does not happen with Linux on same machine (different OS governors/drivers).
 
-# Theory
+## Theory
 
 Nvidia GPUs have something called P-states. Basically, levels of performance capability and power consumption. Goes from P0 to P15 (P0 equals highest performance, P15 lowest).
 
@@ -28,7 +28,7 @@ The P-state of GPU is decided continuously by the OS governors/drivers, dependin
 
 Probably also differences in behavior/abilities of consumer, professional, data center GPUs.
 
-# Workaround
+## Workaround
 
 _NOTE: Optimize and overclock at your own risk._\
 _NOTE: This is NOT an optimal workaround._
@@ -45,7 +45,7 @@ _NOTE: If updating Nvidia driver, need to recheck entry._
 
 Registry entry usually not present. Needs reboot to become active. Small bonus, even more consistent VDF verify times.
 
-# Thoughts
+## Thoughts
 
 - Can lower high-performance(P0) V/MHz boost through overclock utilities like MSI Afterburner.
 - Tried to disable a Nvidia profile setting `CUDA Force P2 State`. Did not work on my setup.
@@ -53,13 +53,13 @@ Registry entry usually not present. Needs reboot to become active. Small bonus, 
 - Would complicate, should not be needed.
 - Best would be an OpenCL API telling GPU to go full performance on job (not found yet).
 
-# References
+## References
 
 - [How to Force Your GPU in a P0 State (XbitLabs.com)](https://www.xbitlabs.com/force-gpu-p0-state/)
 - [Forcing graphics card to use P0 (overclock.net)](https://www.overclock.net/threads/forcing-graphics-card-to-use-p0-performance-state-using-registry-key.1794931/)
 - [GPU Performance State Interface (docs.nvidia.com)](https://docs.nvidia.com/gameworks/content/gameworkslibrary/coresdk/nvapi/group__gpupstate.html)
 - [NvAPI_GPU_GetPstates20 (docs.nvidia.com)](https://docs.nvidia.com/gameworks/content/gameworkslibrary/coresdk/nvapi/group__gpupstate.html#gaeffe0838ca9850b9984fa9be117f637e)
 
-# Feedback
+## Feedback
 
 Other ideas or findings. Share on [`#vdf-verifications`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
