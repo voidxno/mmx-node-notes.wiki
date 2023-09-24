@@ -95,7 +95,7 @@ As a sidenote. Numbers from 12th-gen Intel gives exact same performance per 0.1 
 
 When it comes to AMD, testing in community looks to have latest Ryzen series at ~**0.755** MH/s/0.1GHz. Giving AMD the edge per 0.1 GHz vs. Intel who often can clock higher. In the end, an overclocking race.
 
-Fastest timelord speeds observed on testnets (as of Jul2023):
+Fastest timelord speeds observed on testnets (as of Sep2023):
 
 | Continuous | Peak |
 | :--- | :--- |
