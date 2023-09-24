@@ -55,7 +55,7 @@ Information and numbers in this article might be superseded. Sections below are 
 
 You do not need to complicate it like below. Try to run a timelord. Measure speed. Try out a tip. Measure if faster.
 
-Discuss and share in [`#timelord`](https://discord.com/channels/852982773963161650/1026219599311675493) channel on Discord. No requirement to divulge all your secrets. But a good place to get tips, or kickstart new ideas.
+Discuss and share in [`#mmx-timelord`](https://discord.com/channels/852982773963161650/1026219599311675493) channel on Discord. No requirement to divulge all your secrets. But a good place to get tips, or kickstart new ideas.
 
 _NOTE: Optimize and overclock at your own risk._
 
@@ -260,4 +260,4 @@ To illustrate. With [test setup](#test-environment) above, running +0.2 MH/s ove
 
 ## Feedback
 
-Please contradict findings above, or tell of new ones. Use [`#timelord`](https://discord.com/channels/852982773963161650/1026219599311675493) channel on Discord.
+Please contradict findings above, or tell of new ones. Use [`#mmx-timelord`](https://discord.com/channels/852982773963161650/1026219599311675493) channel on Discord.
