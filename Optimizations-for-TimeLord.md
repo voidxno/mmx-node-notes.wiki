@@ -93,7 +93,7 @@ These numbers represent absolute speed per 0.1 GHz, given the environment and tu
 
 As a sidenote. Numbers from 12th-gen Intel gives exact same performance per 0.1 GHz. Basically, no IPC (instructions per clock) uplift for SHA extensions between them (for this specific use-case). But 13th-gen have potential to clock higher.
 
-When it comes to AMD, testing in community looks to have latest Ryzen 7000 series at ~**0.755** MH/s/0.1GHz. Giving AMD the edge per 0.1 GHz vs. Intel who often can clock higher. In the end, an overclocking race.
+Testing of AMD Zen4-core in AMD 7040-series gives **0.755** MH/s/0.1GHz. Giving AMD the edge per 0.1 GHz vs. Intel who often can clock higher. In the end, an overclocking race.
 
 We also have the E-cores on Intel 13th-gen. Even higher at **0.975** MH/s/0.1GHz. More efficient, but clocks lower than P-cores. With 3x E-cores cores at max official boost of **4.3** GHz, would give a timelord speed of ~**41.9** MH/s.
 
