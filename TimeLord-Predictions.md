@@ -107,7 +107,11 @@ Max timelord speed:
 | :--- | :--- | :--- |
 | GPU: Nvidia GT 1030 | 55 MH/s | 83 MH/s |
 | GPU: Nvidia RTX 3050 | 134 MH/s | 202 MH/s |
-| CPU: Intel 13900KS | 116 MH/s | 174 MH/s |
+| GPU: AMD Radeon 780M | 151 MH/s | 227 MH/s
+| CPU: AMD 7840U 28W <sup>[1]</sup> | 95 MH/s | 143 MH/s |
+| CPU: Intel 13900KS <sup>[1]</sup> | 163 MH/s | 244 MH/s |
+
+_<sup>[1]</sup> With improved SHA extensions in mmx-node v0.10.7 (pre-rel)._
 
 More user measurements of GPU/iGPUs can be found in TestnetX tab of [limsandy's spreadsheet](https://docs.google.com/spreadsheets/d/1NlK-dq7vCbX4NHzrOloyy4ylLW-fdXjuT8468__SF64/).
 
