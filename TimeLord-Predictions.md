@@ -16,7 +16,7 @@ Fastest timelord predictions (as of **Sep2023**):
 - Tomorrow + 1 (2H 2024): ~**45-55** MH/s
 - Extremes: Nvidia GT 1030 can handle a [theoretical Intel 13th-gen 11.8 GHz](#uncertainties-peaks) (83 MH/s) timelord
 
-_NOTE: Future numbers above are guestimates. Use own judgement on hardware needed for your node to [verify VDF](#perspective-verify-vdf) within 5sec._
+_NOTE: These are guestimates. Use [own judgement (calculate)](https://voidxno.github.io/mmx-node-notes/vdf_verify_calc) on hardware needed for your node to [verify VDF](#perspective-verify-vdf) within 5sec._
 
 ## Contenders
 
@@ -101,7 +101,7 @@ Most people are not going to run a timelord. More relevant what timelord speed f
 
 GPU/iGPU is preferred to verify VDF on nodes. Possible to use newer CPUs with SHA extensions, but less energy efficient. Below are samples from my own hardware, normalized (is linear) to 5sec verify VDF times (both 3x/2x VDF streams).
 
-Max timelord speed:
+Max timelord speed, [VDF Verify Calculator](https://voidxno.github.io/mmx-node-notes/vdf_verify_calc):
 
 | Hardware | 3x VDF streams | 2x VDF streams |
 | :--- | :--- | :--- |
