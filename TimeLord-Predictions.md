@@ -120,10 +120,10 @@ _NOTE: If GPU/iGPU is used for other purposes in parallel (plotting or GPU farmi
 ## 3x/2x VDF streams (verify VDF)
 
 One way to look at 3x or 2x VDF streams:
-- Fastest timelord (VDF create), can choose to create 3x or 2x VDF streams
-- Farming node (VDF verify), can choose to verify 3x or 2x VDF streams
-- Blockchain is fully functional with 2x VDF streams
-- Third VDF stream (optional), is for on-chain timelord rewards
+- Fastest timelord (VDF create), can choose to create 3x or 2x VDF streams.
+- Farming node (VDF verify), can choose to verify 3x or 2x VDF streams.
+- Blockchain is fully functional with 2x VDF streams.
+- Third VDF stream (optional), is for on-chain timelord rewards.
 
 Default settings have timelord creating 3x VDF streams, and node verifying 3x VDF streams. But both can choose not to, independent of each other.
 
