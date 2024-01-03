@@ -117,7 +117,20 @@ More user measurements of GPU/iGPUs can be found in TestnetX tab of [limsandy's 
 
 _NOTE: If GPU/iGPU is used for other purposes in parallel (plotting or GPU farming). Check that `Verified VDF` is within 5sec in your own logs._
 
+## 3x/2x VDF streams (verify VDF)
+
+One way to look at 3x or 2x VDF streams:
+- Fastest timelord (VDF create), can choose to create 3x or 2x VDF streams
+- Farming node (VDF verify), can choose to verify 3x or 2x VDF streams
+- Blockchain is fully functional with 2x VDF streams
+- Third VDF stream (optional), is for on-chain timelord rewards
+
+Default settings have timelord creating 3x VDF streams, and node verifying 3x VDF streams. But both can choose not to, independent of each other.
+
+Result is that if either fastest timelord, or node that wins a block, do not create/verify 3rd VDF stream. No timelord reward (0.0025 MMX) is given. Timelord reward do not affect amount of MMX given to node on block win.
+
+Timelord rewards exists to incentivize that fastest possible timelords runs on network (security). No issue if less powerful nodes choose not to verify 3rd VDF stream (5sec verify edge). Beneficial if other systems leave on default, and verify 3x VDF streams.
+
 ## Feedback
 
-Other angles on topic above. Share on [`#mmx-timelord`](https://discord.com/channels/852982773963161650/1026219599311675493) or
-[`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channels on Discord.
+Other angles on topic above. Share on [`#mmx-timelord`](https://discord.com/channels/852982773963161650/1026219599311675493) or [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channels on Discord.
