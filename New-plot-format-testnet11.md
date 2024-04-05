@@ -8,8 +8,10 @@ _NOTE: My own understanding. Can change on the way to testnet11._
 - Resistant against compression
 - Planned plot compatibility with mainnet
 - Two types, HDD and SSD-plots
-- HDD: k29 (37 GiB) / k30 (76 GiB) / k31 (156 GiB) / k32 (320 GiB)
-- SSD: _<sizes, tbd>_
+  | | `k29` | `k30` | `k31` | `k32` |
+  | :--- | :--- | :--- | :--- | :--- |
+  | `HDD` |  37 GiB | 76 GiB | 156 GiB | 320 GiB |
+  | `SSD` | _tbd_ |  _tbd_ |  _tbd_ | 128 GiB |
 - SSD-plots have missing data, smaller, but require high disk IOPS
 - Plotting: GPU required, full RAM, partial RAM, disk mode
 - Farming: CPU only (plots), GPU not supported (not worth it)
