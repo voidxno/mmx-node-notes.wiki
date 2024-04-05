@@ -15,7 +15,7 @@ _NOTE: My own understanding. Can change on the way to testnet11._
 - Farming: CPU only (plots), GPU not supported (not worth it)
 - Farming: Still iGPU/GPU recommended for VDF-verify (CPU possible)
 - Compression: Still supported, practically not worth it (1-4%, C1-C15)
-- Bonus: Open source on all MMX builds, no more closed
+- Bonus: Open source mmx-node builds (except GPU plotter)
 
 ## Compression
 
