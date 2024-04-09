@@ -1,6 +1,6 @@
-Quick summary of new plot format for testnet11, MMX.
+Summary of new plot format for testnet11, MMX.
 
-_NOTE: My own understanding. Can change on the way to testnet11._
+_NOTE: My own understanding, not official. Can change on the way to testnet11._
 
 ## TLDR;
 
@@ -39,14 +39,22 @@ New HDD-plots will probably have C4 as default compression (1%). Still easily ca
 
 ## SSD-plots
 
-SSD-plots are a new type of pre-compressed plots, missing hashes. Reconstructed on-the-fly when farming, but requires very high disk IOPS. Storing them on HDD will not work, not enough IOPS on spinning platters. Goal is to balance cost/reward potential between SSD and HDD storage.
+SSD-plots are a new type of pre-compressed plots, missing hashes. Reconstructed on-the-fly when farming, but requires very high disk IOPS. Storing them on HDD will not work, not enough IOPS on spinning platters. Goal is to balance cost/reward potential between SSD and HDD storage (2.5x SSD advantage, but more expensive media).
 
 More numbers and information on SSD-plots as testnet11 nears.
 
 ## Plotting
 
+TBW if not full RAM mode plotting:
+| | partial RAM | disk mode | plot size |
+| :--- | :--- | :--- | :--- |
+| `HDD-k29` | 0.08 TBW | 0.35 TBW | 37 GiB |
+| `HDD-k30` | 0.18 TBW | 0.70 TBW | 76 GiB |
+| `HDD-k31` | 0.35 TBW | 1.40 TBW | 156 GiB |
+| `HDD-k32` | 0.70 TBW | 2.80 TBW | 320 GiB |
+
 More information and recommendations about plotting as testnet11 nears. Follow [`#mmx-general`](https://discord.com/channels/852982773963161650/925017012235817042) channel on Discord.
 
 ## Farming
 
-More information and recommendations about farming as testnet11 nears. Follow [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
+More information and recommendations about farming as testnet11 nears. Follow [`#mmx-farming`]
