@@ -57,4 +57,4 @@ More information and recommendations about plotting as testnet11 nears. Follow [
 
 ## Farming
 
-More information and recommendations about farming as testnet11 nears. Follow [`#mmx-farming`]
+More information and recommendations about farming as testnet11 nears. Follow [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
