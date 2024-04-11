@@ -45,13 +45,30 @@ More numbers and information on SSD-plots as testnet11 nears.
 
 ## Plotting
 
-TBW if not full RAM mode plotting:
-| | partial RAM | disk mode | plot size |
+**RAM requirements** for plotter (identical for HDD and SSD-plots):
+| | full RAM | partial RAM | disk mode |
 | :--- | :--- | :--- | :--- |
-| `HDD-k29` | 0.08 TBW | 0.35 TBW | 37 GiB |
-| `HDD-k30` | 0.18 TBW | 0.70 TBW | 76 GiB |
-| `HDD-k31` | 0.35 TBW | 1.40 TBW | 156 GiB |
-| `HDD-k32` | 0.70 TBW | 2.80 TBW | 320 GiB |
+| `HDD`/`SSD-k29` | 60 GB | 32 GB | 0 GB |
+| `HDD`/`SSD-k30` | _tbd_ | 64 GB | 0 GB |
+| `HDD`/`SSD-k31` | 216 GB | _tbd_ | 0 GB |
+| `HDD`/`SSD-k32` | _tbd_ | 232 GB | 0 GB |
+
+_NOTE: Requirements for plotter. If close to 32 GB, a 32 GB system will not be enough. Need a 48/64 GB system._
+
+**Total disk writes** (TiBW) to temporary area when plotting:
+| | full RAM | partial RAM | disk mode | plot size | effective |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `HDD-k29` | 0.0 TiBW | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
+| `HDD-k30` | 0.0 TiBW | 0.16 TiBW | 0.68 TiBW | 76 GiB | 76 GiB |
+| `HDD-k31` | 0.0 TiBW | 0.33 TiBW | 1.40 TiBW | 156 GiB | 156 GiB |
+| `HDD-k32` | 0.0 TiBW | 0.67 TiBW | 2.88 TiBW | 320 GiB | 320 GiB |
+
+| | full RAM | partial RAM | disk mode | plot size | effective |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `SDD-k29` | 0.0 TiBW | _tbd_ | _tbd_ | _tbd_ | 37 GiB |
+| `SDD-k30` | 0.0 TiBW | _tbd_ | _tbd_ | _tbd_ | 76 GiB |
+| `SDD-k31` | 0.0 TiBW | _tbd_ | _tbd_ | _tbd_ | 156 GiB |
+| `SDD-k32` | 0.0 TiBW | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
 
 More information and recommendations about plotting as testnet11 nears. Follow [`#mmx-general`](https://discord.com/channels/852982773963161650/925017012235817042) channel on Discord.
 
