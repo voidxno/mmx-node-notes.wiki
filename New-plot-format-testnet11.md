@@ -50,27 +50,28 @@ Takes less space to store (2.5x advantage), but more expensive media (SSD).
 **RAM requirements** for plotter (identical for HDD and SSD-plots):
 | | full RAM | partial RAM | disk mode |
 | :--- | :--- | :--- | :--- |
-| `HDD`/`SSD-k29` | 60 GB | 32 GB | 0 GB |
-| `HDD`/`SSD-k30` | _tbd_ | 64 GB | 0 GB |
-| `HDD`/`SSD-k31` | 216 GB | _tbd_ | 0 GB |
-| `HDD`/`SSD-k32` | _tbd_ | 232 GB | 0 GB |
+| `HDD`/`SSD-k29` | 60 GB | 32 GB | 8 GB |
+| `HDD`/`SSD-k30` | 110 GB | 64 GB | 8 GB |
+| `HDD`/`SSD-k31` | 216 GB | _tbd_ | 8 GB |
+| `HDD`/`SSD-k32` | _tbd_ | 232 GB | 8 GB |
 
-_NOTE: Requirements for plotter. If close to 32 GB, a 32 GB system will not be enough. Need a 48/64 GB system._
+_NOTE: Disk mode usually less than 8 GB, depends on `-S` (streams option)._\
+_NOTE: If close to 32 GB, a 32 GB system will not be enough. Need a 48/64 GB system._
 
 **Total disk writes** (TiBW) to temporary area when plotting:
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HDD-k29` | _tbd_ | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
-| `HDD-k30` | _tbd_ | 0.16 TiBW | 0.68 TiBW | 76 GiB | 76 GiB |
-| `HDD-k31` | _tbd_ | 0.33 TiBW | 1.40 TiBW | 156 GiB | 156 GiB |
-| `HDD-k32` | _tbd_ | 0.67 TiBW | 2.88 TiBW | 320 GiB | 320 GiB |
+| `HDD-k29` | 0.04 TiBW | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
+| `HDD-k30` | 0.08 TiBW | 0.16 TiBW | 0.68 TiBW | 76 GiB | 76 GiB |
+| `HDD-k31` | 0.16 TiBW | 0.33 TiBW | 1.40 TiBW | 156 GiB | 156 GiB |
+| `HDD-k32` | 0.32 TiBW | 0.67 TiBW | 2.88 TiBW | 320 GiB | 320 GiB |
 
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `SDD-k29` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 37 GiB |
 | `SDD-k30` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 76 GiB |
 | `SDD-k31` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 156 GiB |
-| `SDD-k32` | _tbd_ | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
+| `SDD-k32` | 0.13 TiBW | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
 
 _NOTE: Open source of GPU (CUDA) plotter will be delayed. Contains elements that can help NoSSD (Chia). Plan is to open source, depending on new format by NoSSD (Chia). Farming the new testnet11 plot format with mmx-node, even compressed (1-4%, C1-C15), will all be open source._
 
