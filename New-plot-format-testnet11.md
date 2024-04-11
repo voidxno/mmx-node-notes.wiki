@@ -7,7 +7,7 @@ _**IMPORTANT:** Tentative info. My own understanding, reading comments from Max.
 - New plot format for testnet11 (re-plot)
 - Resistant against compression
 - Planned plot compatibility with mainnet
-- Two types, HDD and SSD-plots
+- Two types, HDD and SSD-plots (min: k29, max: k32)
   | | `k29` | `k30` | `k31` | `k32` |
   | :--- | :--- | :--- | :--- | :--- |
   | `HDD` |  37 GiB | 76 GiB | 156 GiB | 320 GiB |
@@ -60,17 +60,17 @@ _NOTE: Requirements for plotter. If close to 32 GB, a 32 GB system will not be e
 **Total disk writes** (TiBW) to temporary area when plotting:
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HDD-k29` | 0.0 TiBW | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
-| `HDD-k30` | 0.0 TiBW | 0.16 TiBW | 0.68 TiBW | 76 GiB | 76 GiB |
-| `HDD-k31` | 0.0 TiBW | 0.33 TiBW | 1.40 TiBW | 156 GiB | 156 GiB |
-| `HDD-k32` | 0.0 TiBW | 0.67 TiBW | 2.88 TiBW | 320 GiB | 320 GiB |
+| `HDD-k29` | _tbd_ | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
+| `HDD-k30` | _tbd_ | 0.16 TiBW | 0.68 TiBW | 76 GiB | 76 GiB |
+| `HDD-k31` | _tbd_ | 0.33 TiBW | 1.40 TiBW | 156 GiB | 156 GiB |
+| `HDD-k32` | _tbd_ | 0.67 TiBW | 2.88 TiBW | 320 GiB | 320 GiB |
 
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `SDD-k29` | 0.0 TiBW | _tbd_ | _tbd_ | _tbd_ | 37 GiB |
-| `SDD-k30` | 0.0 TiBW | _tbd_ | _tbd_ | _tbd_ | 76 GiB |
-| `SDD-k31` | 0.0 TiBW | _tbd_ | _tbd_ | _tbd_ | 156 GiB |
-| `SDD-k32` | 0.0 TiBW | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
+| `SDD-k29` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 37 GiB |
+| `SDD-k30` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 76 GiB |
+| `SDD-k31` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 156 GiB |
+| `SDD-k32` | _tbd_ | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
 
 _NOTE: Open source of GPU (CUDA) plotter will be delayed. Contains elements that can help NoSSD (Chia). Plan is to open source, depending on new format by NoSSD (Chia). Farming the new testnet11 plot format with mmx-node, even compressed (1-4%, C1-C15), will all be open source._
 
