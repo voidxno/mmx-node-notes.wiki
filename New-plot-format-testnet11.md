@@ -1,6 +1,6 @@
 Summary of new plot format for testnet11, MMX.
 
-_NOTE: My own understanding, not official. Can change on the way to testnet11._
+_**IMPORTANT:** Tentative info. My own understanding, reading comments from Max. Can change, because of wrong interpretation, or adjustments by Max on the way to testnet11. Max will probably publish his overview in an official release at some point. Also, limsandy will have a spreadsheet with facts and numbers by users with different hardware. Will link to these at that point._
 
 ## TLDR;
 
@@ -14,10 +14,11 @@ _NOTE: My own understanding, not official. Can change on the way to testnet11._
   | `SSD` | _tbd_ |  _tbd_ |  _tbd_ | 128 GiB |
 - SSD-plots have missing data, smaller, but require high disk IOPS
 - Plotting: GPU required, full RAM, partial RAM, disk mode
+- Plotting: Any old 4GB VRAM (Pascal), `k32` needs 6GB VRAM
 - Farming: CPU only (plots), GPU not supported (not worth it)
 - Farming: Still iGPU/GPU recommended for VDF-verify (CPU possible)
 - Compression: Still supported, practically not worth it (1-4%, C1-C15)
-- Bonus: Open source mmx-node builds (except GPU plotter)
+- Bonus: Open source mmx-node builds (except GPU plotter, for now)
 
 ## Compression
 
@@ -41,7 +42,8 @@ New HDD-plots will probably have C4 as default compression (1%). Still easily ca
 
 SSD-plots are a new type of pre-compressed plots, missing hashes. Reconstructed on-the-fly when farming, but requires very high disk IOPS. Storing them on HDD will not work, not enough IOPS on spinning platters. Goal is to balance cost/reward potential between SSD and HDD storage (2.5x SSD advantage, but more expensive media).
 
-More numbers and information on SSD-plots as testnet11 nears.
+Basically: Given identical k-size, SSD-plots has same effective space on network as HDD-plots.
+Takes less space to store (2.5x advantage), but more expensive media (SSD).
 
 ## Plotting
 
@@ -69,6 +71,8 @@ _NOTE: Requirements for plotter. If close to 32 GB, a 32 GB system will not be e
 | `SDD-k30` | 0.0 TiBW | _tbd_ | _tbd_ | _tbd_ | 76 GiB |
 | `SDD-k31` | 0.0 TiBW | _tbd_ | _tbd_ | _tbd_ | 156 GiB |
 | `SDD-k32` | 0.0 TiBW | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
+
+_NOTE: Open source of GPU (CUDA) plotter will be delayed. Contains elements that can help NoSSD (Chia). Plan is to open source, depending on new format by NoSSD (Chia). Farming the new testnet11 plot format with mmx-node, even compressed (1-4%, C1-C15), will all be open source._
 
 More information and recommendations about plotting as testnet11 nears. Follow [`#mmx-general`](https://discord.com/channels/852982773963161650/925017012235817042) channel on Discord.
 
