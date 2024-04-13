@@ -1,13 +1,13 @@
 Summary of new plot format for testnet11, MMX.
 
-_**IMPORTANT:** Tentative info. My own understanding, reading comments from Max. Can change, because of wrong interpretation, or adjustments by Max on the way to testnet11. Max will probably publish his overview in an official release at some point. Also, limsandy will have a spreadsheet with facts and numbers by users with different hardware. Will link to these at that point._
+_**IMPORTANT:** Tentative info. My own understanding, reading comments from Max. Can change, wrong interpretation, or adjustments on the way to testnet11. Max will probably publish official numbers at some point. Limsandy will have a spreadsheet with facts, and numbers by users with different hardware. Will link to these at that point._
 
 ## TLDR;
 
 - New plot format for testnet11 (re-plot)
 - Resistant against compression
 - Planned plot compatibility with mainnet
-- Two types, HDD and SSD-plots (min: k29, max: k32)
+- Two types, HDD and SSD-plots (min k29, max k32):
   | | `k29` | `k30` | `k31` | `k32` |
   | :--- | :--- | :--- | :--- | :--- |
   | `HDD` |  37 GiB | 76 GiB | 156 GiB | 320 GiB |
@@ -47,7 +47,7 @@ Takes less space to store (2.5x advantage), but more expensive media (SSD).
 
 ## Plotting
 
-**RAM requirements** for plotter (identical for HDD and SSD-plots):
+**RAM requirements** for plotter, in [GB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "Memory GB units, 1024^3") (identical for HDD and SSD-plots):
 | | full RAM | partial RAM | disk mode |
 | :--- | :--- | :--- | :--- |
 | `HDD`/`SSD-k29` | 60 GB | 32 GB | 8 GB |
@@ -55,10 +55,10 @@ Takes less space to store (2.5x advantage), but more expensive media (SSD).
 | `HDD`/`SSD-k31` | 216 GB | _tbd_ | 8 GB |
 | `HDD`/`SSD-k32` | _tbd_ | 232 GB | 8 GB |
 
-_NOTE: Disk mode usually less than 8 GB, depends on `-S` (streams option)._\
-_NOTE: If close to 32 GB, a 32 GB system will not be enough. Need a 48/64 GB system._
+_NOTE: Disk mode usually less than 8 GB, depends on `-S` streams option._\
+_NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
 
-**Total disk writes** (TiBW) to temporary area when plotting:
+**Total disk writes** to temporary area when plotting, in [TiBW](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "TebiByte units, 1024^4, written"):
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `HDD-k29` | 0.04 TiBW | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
@@ -73,10 +73,11 @@ _NOTE: If close to 32 GB, a 32 GB system will not be enough. Need a 48/64 GB sys
 | `SDD-k31` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 156 GiB |
 | `SDD-k32` | 0.13 TiBW | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
 
-_NOTE: Open source of GPU (CUDA) plotter will be delayed. Contains elements that can help NoSSD (Chia). Plan is to open source, depending on new format by NoSSD (Chia). Farming the new testnet11 plot format with mmx-node, even compressed (1-4%, C1-C15), will all be open source._
+_NOTE: Open source of GPU plotter will be delayed. Elements that can help NoSSD. Depends on new format by NoSSD._\
+_NOTE: Farming new testnet11 plot format with mmx-node, even compressed (1-4%, C1-C15), will all be open source._
 
-More information and recommendations about plotting as testnet11 nears. Follow [`#mmx-general`](https://discord.com/channels/852982773963161650/925017012235817042) channel on Discord.
+More information as testnet11 nears. Follow [`#mmx-general`](https://discord.com/channels/852982773963161650/925017012235817042) channel on Discord.
 
 ## Farming
 
-More information and recommendations about farming as testnet11 nears. Follow [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
+More information as testnet11 nears. Follow [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
