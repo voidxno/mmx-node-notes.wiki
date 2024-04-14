@@ -47,7 +47,7 @@ Takes less space to store (2.5x advantage), but more expensive media (SSD).
 
 ## Plotting
 
-**RAM requirements** for plotter, in [GB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "Memory GB units, 1024^3") (identical for HDD and SSD-plots):
+**RAM requirements** for plotter, in [memory GB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "Memory GB units, 1024^3") (identical for HDD and SSD-plots):
 | | full RAM | partial RAM | disk mode |
 | :--- | :--- | :--- | :--- |
 | `HDD`/`SSD-k29` | 60 GB | 32 GB | 8 GB |
@@ -58,7 +58,7 @@ Takes less space to store (2.5x advantage), but more expensive media (SSD).
 _NOTE: Disk mode usually less than 8 GB, depends on `-S` streams option._\
 _NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
 
-**Total disk writes** to temporary area when plotting, in [TiBW](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "TebiByte units, 1024^4, written"):
+**Total disk writes** to temporary area when plotting, in [TiB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "TebiByte units, 1024^4") written:
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `HDD-k29` | 0.04 TiBW | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
