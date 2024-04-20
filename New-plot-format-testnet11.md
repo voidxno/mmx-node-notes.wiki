@@ -1,4 +1,4 @@
-Summary of new plot format for testnet11, MMX.
+Summary of new plot format for testnet11, MMX ([rollout plan](#rollout)).
 
 _**IMPORTANT:** Tentative info. My own understanding, reading comments from Max. Can change, wrong interpretation, or adjustments on the way to testnet11. Max will probably publish official numbers at some point. Limsandy will have a spreadsheet with facts, and numbers by users with different hardware. Will link to these at that point._
 
@@ -58,7 +58,15 @@ Takes less space to store (2.5x advantage), but more expensive media (SSD).
 _NOTE: Disk mode usually less than 8 GB, depends on `-S` streams option._\
 _NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
 
-**Total disk writes** to temporary area when plotting, in [TiB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "TebiByte units, 1024^4") written:
+**Temp disk space** needed when plotting:
+| | full RAM | partial RAM | disk mode | plot size | effective |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `HDD-k29` | 0.0 GiB | 24 GiB | _tbd_ | 37 GiB | 37 GiB |
+| `HDD-k30` | 0.0 GiB | _tbd_ | _tbd_ | 76 GiB | 76 GiB |
+| `HDD-k31` | 0.0 GiB | ~100 GiB | _tbd_ | 156 GiB | 156 GiB |
+| `HDD-k32` | 0.0 GiB | _tbd_ | _tbd_ | 320 GiB | 320 GiB |
+
+**Total disk writes** when plotting, in [TiB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "TebiByte units, 1024^4") written:
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `HDD-k29` | 0.04 TiBW | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
@@ -73,11 +81,27 @@ _NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
 | `SDD-k31` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 156 GiB |
 | `SDD-k32` | 0.13 TiBW | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
 
-_NOTE: Open source of GPU plotter will be delayed. Elements that can help NoSSD. Depends on new format by NoSSD._\
-_NOTE: Farming new testnet11 plot format with mmx-node, even compressed (1-4%, C1-C15), will all be open source._
+- Testnet11 introduces a new farmer key, 33 bytes ECDSA vs old 48 BLS (`-f`, 66 chars vs old 96).
+- Existing `wallet.dat` and 24 word seed will work, just generates new farmer key in testnet11.
+- No new farmer key before testnet11, so new plotter will be released at that point.
+- Open source of GPU plotter will be delayed. Elements that can help NoSSD. Depends on new format by NoSSD.
+- Farming new testnet11 plot format with mmx-node, even compressed (1-4%, C1-C15), will all be open source.
 
 More information as testnet11 nears. Follow [`#mmx-general`](https://discord.com/channels/852982773963161650/925017012235817042) channel on Discord.
 
 ## Farming
 
+**Disk seeks** per plot (independent of k-size or C-compression):
+| | pass filter | full proof
+| :--- | :--- | :--- |
+| `HDD` | ~2 | ~256 |
+| `SSD` | ~4096 | 0 |
+
 More information as testnet11 nears. Follow [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
+
+## Rollout
+
+- Testnet10 will stop being incentivized at height 3200000, around 30apr2024.
+- New plotter will be released when testnet11 starts (new farmer key needed).
+- Will be a grace period, to replot, before incentive starts in testnet11 (height _tbd_).
+- Excact start of testnet11 not defined, but soon. Follow [`#mmx-news`](https://discord.com/channels/852982773963161650/926566475249106974) on Discord.
