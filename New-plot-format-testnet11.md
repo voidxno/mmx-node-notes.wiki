@@ -104,4 +104,4 @@ More information as testnet11 nears. Follow [`#mmx-farming`](https://discord.com
 - Testnet10 will stop being incentivized at height 3200000, around 30apr2024.
 - New plotter will be released when testnet11 starts (new farmer key needed).
 - Will be a grace period, to replot, before incentive starts in testnet11 (height _tbd_).
-- Excact start of testnet11 not defined, but soon. Follow [`#mmx-news`](https://discord.com/channels/852982773963161650/926566475249106974) on Discord.
+- Exact start of testnet11 not defined, but soon. Follow [`#mmx-news`](https://discord.com/channels/852982773963161650/926566475249106974) on Discord.
