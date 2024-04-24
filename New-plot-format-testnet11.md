@@ -53,7 +53,7 @@ Takes less space to store (2.5x advantage), but more expensive media (SSD).
 | `HDD`/`SSD-k29` | 60 GB | 32 GB | 8 GB |
 | `HDD`/`SSD-k30` | 110 GB | 64 GB | 8 GB |
 | `HDD`/`SSD-k31` | 216 GB | _tbd_ | 8 GB |
-| `HDD`/`SSD-k32` | _tbd_ | 232 GB | 8 GB |
+| `HDD`/`SSD-k32` | ~480 GB | 232 GB | 8 GB |
 
 _NOTE: Disk mode usually less than 8 GB, depends on `-S` streams option._\
 _NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
