@@ -10,8 +10,8 @@ _**IMPORTANT:** Tentative info. My own understanding, reading comments from Max.
 - Two types, HDD and SSD-plots (min k29, max k32):
   | | `k29` | `k30` | `k31` | `k32` |
   | :--- | :--- | :--- | :--- | :--- |
-  | `HDD` |  37 GiB | 76 GiB | 156 GiB | 320 GiB |
-  | `SSD` | _tbd_ |  _tbd_ |  _tbd_ | 128 GiB |
+  | `HDD` | 36.2 GiB | 75.3 GiB | 155.4 GiB | 320.3 GiB |
+  | `SSD` | 14.7 GiB | 30.3 GiB |  62.3 GiB | 128.3 GiB |
 - SSD-plots have missing data, smaller, but require high disk IOPS
 - Plotting: GPU required, full RAM, partial RAM, disk mode
 - Plotting: Any old 4GB VRAM (Pascal), `k32` needs 6GB VRAM
