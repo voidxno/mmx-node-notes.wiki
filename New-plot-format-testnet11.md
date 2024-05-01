@@ -9,7 +9,7 @@ _**IMPORTANT:** Tentative info. My own understanding, reading comments from Max.
 - Planned plot compatibility with mainnet
 - Two types, HDD and SSD-plots (min k29, max k32):
   | | `k29` | `k30` | `k31` | `k32` |
-  | ---: | ---: | ---: | ---: | ---: |
+  | :--- | :--- | :--- | :--- | :--- |
   | `HDD` | 36.2 GiB | 75.3 GiB | 155.4 GiB | 320.3 GiB |
   | `SSD` | 14.7 GiB | 30.3 GiB |  62.3 GiB | 128.3 GiB |
 - SSD-plots have missing data, smaller, but require high disk IOPS
