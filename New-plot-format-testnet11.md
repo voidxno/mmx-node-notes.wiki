@@ -64,7 +64,7 @@ _NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
 | `HDD-k29` | 0.0 GiB | 24 GiB | _tbd_ | 37 GiB | 37 GiB |
 | `HDD-k30` | 0.0 GiB | _tbd_ | _tbd_ | 76 GiB | 76 GiB |
 | `HDD-k31` | 0.0 GiB | ~100 GiB | _tbd_ | 156 GiB | 156 GiB |
-| `HDD-k32` | 0.0 GiB | _tbd_ | _tbd_ | 320 GiB | 320 GiB |
+| `HDD-k32` | 0.0 GiB | ~150 GiB | _tbd_ | 320 GiB | 320 GiB |
 
 **Total disk writes** when plotting, in [TiB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "TebiByte units, 1024^4") written:
 | | full RAM | partial RAM | disk mode | plot size | effective |
