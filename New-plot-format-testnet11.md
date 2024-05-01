@@ -9,7 +9,7 @@ _**IMPORTANT:** Tentative info. My own understanding, reading comments from Max.
 - Planned plot compatibility with mainnet
 - Two types, HDD and SSD-plots (min k29, max k32):
   | | `k29` | `k30` | `k31` | `k32` |
-  | :--- | :--- | :--- | :--- | :--- |
+  | ---: | ---: | ---: | ---: | ---: |
   | `HDD` | 36.2 GiB | 75.3 GiB | 155.4 GiB | 320.3 GiB |
   | `SSD` | 14.7 GiB | 30.3 GiB |  62.3 GiB | 128.3 GiB |
 - SSD-plots have missing data, smaller, but require high disk IOPS
@@ -61,25 +61,25 @@ _NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
 **Temp disk space** needed when plotting:
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HDD-k29` | 0.0 GiB | 24 GiB | _tbd_ | 37 GiB | 37 GiB |
-| `HDD-k30` | 0.0 GiB | _tbd_ | _tbd_ | 76 GiB | 76 GiB |
-| `HDD-k31` | 0.0 GiB | ~100 GiB | _tbd_ | 156 GiB | 156 GiB |
-| `HDD-k32` | 0.0 GiB | ~150 GiB | _tbd_ | 320 GiB | 320 GiB |
+| `HDD-k29` | 0.0 GiB | 24 GiB | _tbd_ | 36.2 GiB | 36.4 GiB |
+| `HDD-k30` | 0.0 GiB | _tbd_ | _tbd_ | 75.3 GiB | 75.3 GiB |
+| `HDD-k31` | 0.0 GiB | ~100 GiB | _tbd_ | 155.4 GiB | 155.4 GiB |
+| `HDD-k32` | 0.0 GiB | ~150 GiB | _tbd_ | 320.3 GiB | 320.7 GiB |
 
 **Total disk writes** when plotting, in [TiB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "TebiByte units, 1024^4") written:
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HDD-k29` | 0.04 TiBW | 0.08 TiBW | 0.33 TiBW | 37 GiB | 37 GiB |
-| `HDD-k30` | 0.08 TiBW | 0.16 TiBW | 0.68 TiBW | 76 GiB | 76 GiB |
-| `HDD-k31` | 0.16 TiBW | 0.33 TiBW | 1.40 TiBW | 156 GiB | 156 GiB |
-| `HDD-k32` | 0.32 TiBW | 0.67 TiBW | 2.88 TiBW | 320 GiB | 320 GiB |
+| `HDD-k29` | 0.04 TiBW | 0.08 TiBW | 0.33 TiBW | 36.2 GiB | 36.4 GiB |
+| `HDD-k30` | 0.08 TiBW | 0.16 TiBW | 0.68 TiBW | 75.3 GiB | 75.3 GiB |
+| `HDD-k31` | 0.16 TiBW | 0.33 TiBW | 1.40 TiBW | 155.4 GiB | 155.4 GiB |
+| `HDD-k32` | 0.32 TiBW | 0.67 TiBW | 2.88 TiBW | 320.3 GiB | 320.7 GiB |
 
 | | full RAM | partial RAM | disk mode | plot size | effective |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `SDD-k29` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 37 GiB |
-| `SDD-k30` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 76 GiB |
-| `SDD-k31` | _tbd_ | _tbd_ | _tbd_ | _tbd_ | 156 GiB |
-| `SDD-k32` | 0.13 TiBW | 0.50 TiBW | _tbd_ | 128 GiB | 320 GiB |
+| `SDD-k29` | _tbd_ | _tbd_ | _tbd_ | 14.7 GiB | 36.4 GiB |
+| `SDD-k30` | _tbd_ | _tbd_ | _tbd_ | 30.3 GiB | 75.3 GiB |
+| `SDD-k31` | _tbd_ | _tbd_ | _tbd_ | 62.3 GiB | 155.4 GiB |
+| `SDD-k32` | 0.13 TiBW | 0.50 TiBW | _tbd_ | 128.3 GiB | 320.7 GiB |
 
 - Testnet11 introduces a new farmer key, 33 bytes ECDSA vs old 48 BLS (`-f`, 66 chars vs old 96).
 - Existing `wallet.dat` and 24 word seed will work, just generates new farmer key in testnet11.
