@@ -47,46 +47,32 @@ Takes less space to store (2.5x advantage), but more expensive media (SSD).
 
 ## Plotting
 
-**RAM requirements** for plotter, in [memory GB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "Memory GB units, 1024^3") (identical for HDD and SSD-plots):
+**RAM requirements** for plotter, in [memory GB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "Memory GB units, 1024^3") (similar for HDD and SSD-plots):
 | | full RAM | partial RAM | disk mode |
 | :--- | :--- | :--- | :--- |
 | `hdd`/`sdd-k29` | 60 GB | 32 GB | 8 GB |
 | `hdd`/`sdd-k30` | 110 GB | 64 GB | 8 GB |
-| `hdd`/`sdd-k31` | 216 GB | ~120 GB | 8 GB |
-| `hdd`/`sdd-k32` | ~410 GB | 232 GB | 8 GB |
+| `hdd`/`sdd-k31` | 216 GB | 120 GB | 8 GB |
+| `hdd`/`sdd-k32` | 410 GB | 232 GB | 8 GB |
 
 _NOTE: Disk mode usually less than 8 GB, depends on `-S` streams option._\
 _NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
 
-**Temp disk space** needed when plotting:
-| | full RAM | partial RAM | disk mode | plot size | effective |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `hdd-k29` | 0.0 GiB | 24 GiB | 51 GiB | 36.2 GiB | 36.4 GiB |
-| `hdd-k30` | 0.0 GiB | 48 GiB | 101 GiB | 75.3 GiB | 75.3 GiB |
-| `hdd-k31` | 0.0 GiB | ~100 GiB | 200 GiB | 155.4 GiB | 155.4 GiB |
-| `hdd-k32` | 0.0 GiB | ~150 GiB | 403 GiB | 320.3 GiB | 320.7 GiB |
-
-| | full RAM | partial RAM | disk mode | plot size | effective |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `ssd-k29` | 0.0 GiB | 22 GiB | 50 GiB | 14.7 GiB | 36.4 GiB |
-| `ssd-k30` | 0.0 GiB | 44 GiB | 101 GiB | 30.3 GiB | 75.3 GiB |
-| `ssd-k31` | 0.0 GiB | ~100 GiB | 200 GiB | 62.3 GiB | 155.4 GiB |
-| `ssd-k32` | 0.0 GiB | ~150 GiB | ~403 GiB | 128.3 GiB | 320.7 GiB |
+**Temp disk space** needed when plotting (similar for HDD and SSD-plots):
+| | full RAM | partial RAM | disk mode |
+| :--- | :--- | :--- | :--- |
+| `hdd`/`sdd-k29` | 0.0 GiB | 24 GiB | 51 GiB |
+| `hdd`/`sdd-k30` | 0.0 GiB | 48 GiB | 101 GiB |
+| `hdd`/`sdd-k31` | 0.0 GiB | 100 GiB | 202 GiB |
+| `hdd`/`sdd-k32` | 0.0 GiB | 200 GiB | 404 GiB |
 
 **Total disk writes** when plotting, in [TiB](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units "TebiByte units, 1024^4") written:
-| | full RAM | partial RAM | disk mode | plot size | effective |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `hdd-k29` | 0.04 TiBW | 0.08 TiBW | 0.33 TiBW | 36.2 GiB | 36.4 GiB |
-| `hdd-k30` | 0.08 TiBW | 0.16 TiBW | 0.68 TiBW | 75.3 GiB | 75.3 GiB |
-| `hdd-k31` | 0.16 TiBW | 0.33 TiBW | 1.40 TiBW | 155.4 GiB | 155.4 GiB |
-| `hdd-k32` | 0.32 TiBW | 0.67 TiBW | 2.88 TiBW | 320.3 GiB | 320.7 GiB |
-
-| | full RAM | partial RAM | disk mode | plot size | effective |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `sdd-k29` | 0.02 TiBW | 0.06 TiBW | 0.28 TiBW | 14.7 GiB | 36.4 GiB |
-| `sdd-k30` | 0.03 TiBW | 0.12 TiBW | 0.57 TiBW | 30.3 GiB | 75.3 GiB |
-| `sdd-k31` | 0.06 TiBW | 0.25 TiBW | 1.14 TiBW | 62.3 GiB | 155.4 GiB |
-| `sdd-k32` | 0.13 TiBW | 0.50 TiBW | 2.27 TiBW | 128.3 GiB | 320.7 GiB |
+| | full RAM | partial RAM | disk mode |
+| :--- | :--- | :--- | :--- |
+| `hdd`/`sdd-k29` | 0.04 / 0.02 TiBW | 0.08 / 0.06 TiBW | 0.33 / 0.28 TiBW |
+| `hdd`/`sdd-k30` | 0.08 / 0.03 TiBW | 0.16 / 0.12 TiBW | 0.68 / 0.57 TiBW |
+| `hdd`/`sdd-k31` | 0.16 / 0.06 TiBW | 0.33 / 0.25 TiBW | 1.40 / 1.14 TiBW |
+| `hdd`/`sdd-k32` | 0.32 / 0.13 TiBW | 0.67 / 0.50 TiBW | 2.88 / 2.27 TiBW |
 
 - Testnet11 introduces a new farmer key, 33 bytes ECDSA vs old 48 BLS (`-f`, 66 chars vs old 96).
 - Existing `wallet.dat` and 24 word seed will work, just generates new farmer key in testnet11.
