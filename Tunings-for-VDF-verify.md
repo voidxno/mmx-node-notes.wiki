@@ -5,9 +5,7 @@ Nodes needs to verify VDF streams from fastest timelord. If warnings of `VDF ver
 - Recommended to be less than ~5sec, half of block time
 - Verify with GPU/iGPU if possible, WebGUI setting
 - Turn off verify of timelord rewards, WebGUI setting
-- Enable `verify_vdf_cpuopencl`<sup>[1]</sup>, config file setting
-
-_<sup>[1]</sup> Coming with v0.11.x/testnet11 releases._
+- Enable `verify_vdf_cpuopencl`, config file setting
 
 ## Case
 
@@ -65,9 +63,7 @@ See if verify time is solved. If not, go to next section.
 
 _NOTE: Always restart mmx-node for configuration changes to take effect._
 
-## Step 3 - Verify with both CPU and GPU/iGPU <sup>[1]</sup>
-
-_<sup>[1]</sup> Coming with v0.11.x/testnet11 releases._
+## Step 3 - Verify with both CPU and GPU/iGPU
 
 Last tuning trick. Can be a solution for certain low-power systems.
 
