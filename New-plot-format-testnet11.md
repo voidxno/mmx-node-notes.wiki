@@ -1,6 +1,15 @@
-Summary of new plot format for testnet11, MMX ([rollout plan](#rollout)).
+_**UPDATE (07may2024):**_ _This article was written to give an easy introduction to plot format changes for testnet11. Still relevant info, as an introduction. Going forward, other sources are better for current state and setup:_
+- [Installation mmx-node](https://github.com/madMAx43v3r/mmx-node/wiki/Installation) (official, Wiki)
+- [Releases mmx-node](https://github.com/madMAx43v3r/mmx-node/releases) (official, GitHub)
+- [FAQ testnet11](https://discord.com/channels/852982773963161650/965609901814587503/1236881486775320626) (limsandy, Discord)
+- [Plotting spreadsheet](https://docs.google.com/spreadsheets/d/1EROCHCRJczwlohun0Wx0d2mzCzDrOMoMm-OEB-3voFE/) (limsandy, Google)
+- [Plotting spreadsheet, plot format](https://docs.google.com/spreadsheets/d/1EROCHCRJczwlohun0Wx0d2mzCzDrOMoMm-OEB-3voFE/edit#gid=1349021415) (limsandy, Google)
 
-_**IMPORTANT:** Tentative info. My own understanding, reading comments from Max. Can change, wrong interpretation, or adjustments on the way to testnet11. Max will probably publish official numbers at some point. Limsandy will have a spreadsheet with facts, and numbers by users with different hardware. Will link to these at that point._
+---
+
+Summary of new plot format for testnet11, MMX ([rollout plan](#rollout), live as of 01may2024).
+
+_**IMPORTANT:**_ _Early info. My own understanding, reading comments from Max, and some limited testnet11 plotter testing. Can change, wrong interpretation, or adjustments. Check official information, and other sources linked above._
 
 ## TLDR;
 
@@ -32,9 +41,9 @@ What is done today is cleverly rework plot files to smaller sizes, with missing 
 
 ### Testnet11
 
-Testnet11 will introduce a new plot format that are orders of magnitude more resistant to these kind of compression techniques. Reworked by Max to make it practically worthless. Not possible to be 100% compression resistant. It's math. But reworked algorithms, required proof time, will limit it greatly.
+Testnet11 introduced a new plot format that are orders of magnitude more resistant to these kind of compression techniques. Reworked by Max to make it practically worthless. Not possible to be 100% compression resistant. It's math. But reworked algorithms, required proof time, will limit it greatly.
 
-As a principle, compression will still be an option. The higher compression chosen (C1-C15), longer plot times, more CPU compute when farming. Gaining only 1-4% compression, compared to +200% with todays format.
+As a principle, compression is still an option. The higher compression chosen (C1-C15), longer plot times, more CPU compute when farming. Gaining only 1-4% compression, compared to +200% with previous format.
 
 New HDD-plots will probably have C4 as default compression (1%). Still easily calculated by CPU when farming. Going further up, too much load/time on CPU when farming.
 
@@ -42,8 +51,7 @@ New HDD-plots will probably have C4 as default compression (1%). Still easily ca
 
 SSD-plots are a new type of pre-compressed plots, missing hashes. Reconstructed on-the-fly when farming, but requires very high disk IOPS. Storing them on HDD will not work, not enough IOPS on spinning platters. Goal is to balance cost/reward potential between SSD and HDD storage (2.5x SSD advantage, but more expensive media).
 
-Basically: Given identical k-size, SSD-plots has same effective space on network as HDD-plots.
-Takes less space to store (2.5x advantage), but more expensive media (SSD).
+Basically: **Given identical k-size, SSD-plots has same effective space on network as HDD-plots**. Takes less space to store (2.5x advantage), but more expensive media (SSD).
 
 ## Plotting
 
@@ -74,13 +82,12 @@ _NOTE: If close to 32 GB, 32 GB system RAM not enough. 48/64 GB needed._
 | `hdd`/`sdd-k31` | 0.16 / 0.06 TiBW | 0.33 / 0.25 TiBW | 1.40 / 1.14 TiBW |
 | `hdd`/`sdd-k32` | 0.32 / 0.13 TiBW | 0.67 / 0.50 TiBW | 2.88 / 2.27 TiBW |
 
-- Testnet11 introduces a new farmer key, 33 bytes ECDSA vs old 48 BLS (`-f`, 66 chars vs old 96).
+- Testnet11 introduced a new farmer key, 33 bytes ECDSA vs old 48 BLS (`-f`, 66 chars vs old 96).
 - Existing `wallet.dat` and 24 word seed will work, just generates new farmer key in testnet11.
-- No new farmer key before testnet11, so new plotter will be released at that point.
 - Open source of GPU plotter will be delayed. Elements that can help NoSSD. Depends on new format by NoSSD.
 - Farming new testnet11 plot format with mmx-node, even compressed (1-4%, C1-C15), will all be open source.
 
-More information as testnet11 nears. Follow [`#mmx-general`](https://discord.com/channels/852982773963161650/925017012235817042) channel on Discord.
+Follow [`#mmx-general`](https://discord.com/channels/852982773963161650/925017012235817042) on Discord.
 
 ## Farming
 
@@ -90,11 +97,13 @@ More information as testnet11 nears. Follow [`#mmx-general`](https://discord.com
 | `hdd` | ~2 | ~256 |
 | `ssd` | ~4096 | 0 |
 
-More information as testnet11 nears. Follow [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) channel on Discord.
+Follow [`#mmx-farming`](https://discord.com/channels/852982773963161650/853417165980827657) on Discord.
 
 ## Rollout
 
-- Testnet10 will stop being incentivized at height 3200000, around 30apr2024.
-- New plotter will be released when testnet11 starts (new farmer key needed).
-- Will be a grace period, to replot, before incentive starts in testnet11 (height _tbd_).
-- Exact start of testnet11 not defined, but soon. Follow [`#mmx-news`](https://discord.com/channels/852982773963161650/926566475249106974) on Discord.
+- Testnet10 stopped being incentivized at height 3200000, 30apr2024.
+- Testnet11 started 01may2024, with a ~6 week grace period to replot.
+- New plotter is available now, included in testnet11 mmx-node releases.
+- Exact height for testnet11 incentive to start will be announced.
+
+Follow [`#mmx-news`](https://discord.com/channels/852982773963161650/926566475249106974) on Discord.
