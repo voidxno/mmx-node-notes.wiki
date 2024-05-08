@@ -103,7 +103,8 @@ Follow [`#mmx-farming`](https://discord.com/channels/852982773963161650/85341716
 
 - Testnet10 stopped being incentivized at height 3200000, 30apr2024.
 - Testnet11 started 01may2024, with a ~6 week grace period to replot.
-- New plotter is available now, included in testnet11 mmx-node releases.
-- Exact height for testnet11 incentive to start will be announced.
+- New plotter is available now, included in testnet11 mmx-node release.
+- Incentive planned to start in testnet12 (height 25000).
+- Still ~6 week (mid Jun2024) from testnet10 stop 30apr2024.
 
 Follow [`#mmx-news`](https://discord.com/channels/852982773963161650/926566475249106974) on Discord.
