@@ -22,7 +22,7 @@ A timelord performs a very simple mathematical operation (SHA256, Secure Hash Al
 
 Timelord runs 3x of these operations, VDF (verifiable delay function) streams, in parallel. But their individual workload cannot be parallelized more.
 
-With testnet10 the third VDF stream was introduced for on-chain timelord rewards. Can be turned off, leaving 2x VDF streams. Still possible to be fastest timelord, but no timelord rewards will be given.
+A third VDF stream was introduced for on-chain timelord rewards with testnet10. Can be turned off, leaving 2x VDF streams. Still possible to be fastest timelord, but no timelord rewards will be given.
 
 Only fastest timelord, at any time, produces VDF for block being created. And can receive a timelord reward.
 
@@ -51,7 +51,7 @@ Feedback welcome on other contenders. As of now, nothing observed beating a high
 
 Standard Windows binaries and Linux compile gives good performance for a timelord. Still important to tune surrounding environment. Either aiming for fastest timelord rewards, or just the challenge.
 
-Information and numbers in this article might be superseded. Sections below are known info at the date of publish. To help get started or give ideas. Not the absolute answer. Probably angles not discovered yet, and other ways to go about it.
+Information and numbers in this article might be superseded. Sections below are known info at date of publish. To help get started or give ideas. Not the absolute answer. Probably angles not discovered yet, and other ways to go about it.
 
 You do not need to complicate it like below. Try to run a timelord. Measure speed. Try out a tip. Measure if faster.
 
@@ -65,7 +65,7 @@ _NOTE: Optimize and overclock at your own risk._
 **GPU:** Nvidia GT 1030 2GB (GP108)<br>
 **OS:** Windows 10 (22H2)<br>
 **OS:** Ubuntu 23.04 (Lunar Lobster)<br>
-**mmx-node:** v0.10.7 (pre-release + [AVX](#optimize-source-code-avx-vs-sse42))
+**mmx-node:** v0.11.3 (+ [AVX](#optimize-source-code-avx-vs-sse42))
 
 Most instructions below are transferable to AMD.
 
@@ -81,7 +81,7 @@ To make it easier to measure own improvements, baseline numbers, compare with ot
 
 In this case the Intel 13th-gen has been all-core locked to 5.0 GHz (could be lower, not important). Hyperthreading and E-cores disabled (more on that [later](#optimize-cpu-speed)). Makes optimization measurements easier and controlled.
 
-Intel 13th-gen (v0.10.7 pre-release + [AVX](#optimize-source-code-avx-vs-sse42)):
+Intel 13th-gen (v0.11.3 + [AVX](#optimize-source-code-avx-vs-sse42)):
 
 | Environment | Measured | Locked Speed | Measured Per Unit |
 | :--- | :--- | :--- | :--- |
@@ -97,11 +97,11 @@ Testing of AMD Zen4-core in AMD 7040-series gives **0.755** MH/s/0.1GHz. Giving 
 
 We also have the E-cores on Intel 13th-gen. Even higher at **0.975** MH/s/0.1GHz. More efficient, but clocks lower than P-cores. With 3x E-cores cores at max official boost of **4.3** GHz, would give a timelord speed of ~**41.9** MH/s.
 
-Fastest timelord speeds observed on testnets (as of **Sep2023**):
+Fastest timelord speeds observed on testnets (as of **Apr2024**):
 
 | Continuous | Peak |
 | :--- | :--- |
-| ~**43.1** MH/s | ~**43.5** MH/s |
+| ~**43.2** MH/s | ~**43.5** MH/s |
 
 ### Windows or Linux
 
@@ -252,9 +252,9 @@ First. Timelord rewards in testnets are not incentivized. Unlike block wins from
 
 On-chain timelord rewards was introduced with testnet10. Now part of blockchain logic. Before that, a temporary centralized solution existed.
 
-How do you know if you are fastest timelord. Ultimate indicator is very easy. There is a wallet address set up as 'Farmer Reward Address' target in SETTINGS in WebGUI. Timelord rewards will show up as `0.0025 MMX` of type `VDF_REWARD`. Not necessarily all blocks. Depends on farmer verifying timelord reward, if close to 5sec verify VDF limit.
+How do you know if you are fastest timelord. Ultimate indicator is very easy. There is a wallet address set up as 'Farmer Reward Address' target in SETTINGS in WebGUI. Timelord rewards will show up as `0.005 MMX` of type `VDF_REWARD`. Not necessarily all blocks. Depends on farmer verifying timelord reward, if close to 5sec verify VDF limit.
 
-Another indicator is looking for `INFO: Broadcasting VDF for height xxxxxx` messages in NODE / LOG / ROUTER tab in WebGUI. Not given you are the fastest timelord. But you are close to the threshold, and broadcasting VDF.
+Another indicator is looking for `Broadcasting VDF for height x` messages in NODE / LOG / ROUTER tab in WebGUI. Not given you are the fastest timelord. But you are close to the threshold, and broadcasting VDF.
 
 Overtaking as fastest timelord is usually not instant. Unless current fastest timelord outright stops, or new one is faster by a good margin. Your timelord starts behind because of network and verify VDF latency. Not easy to quantify given internet itself and other nodes. Will not hurt having a fast VDF verify at start (GPU/iGPU). Is where your timelord starts calculating its VDF streams from. If you are faster (MH/s), should get ahead in the end.
 
