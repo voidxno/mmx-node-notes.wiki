@@ -14,7 +14,7 @@ _NOTE: Optimize and overclock at your own risk._
 
 **GPU:** Nvidia GT 1030 2GB (GP108)\
 **OS:** Windows 10 (22H2)\
-**mmx-node:** mmx-node: v0.10.7 (pre-release)
+**mmx-node:** mmx-node: v0.11.3
 
 Setup above got double VDF verify times (>5sec) because GPU ran compute job in low-performance/V/MHz state (high P-state number). Not triggering high-performance/V/MHz potential of GPU (low P-state number), with ok VDF verify (<5sec).
 
