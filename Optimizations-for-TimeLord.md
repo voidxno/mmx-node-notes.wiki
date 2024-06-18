@@ -252,7 +252,7 @@ First. Timelord rewards in testnets are not incentivized. Unlike block wins from
 
 On-chain timelord rewards was introduced with testnet10. Now part of blockchain logic. Before that, a temporary centralized solution existed.
 
-How do you know if you are fastest timelord. Ultimate indicator is very easy. There is a wallet address set up as 'Farmer Reward Address' target in SETTINGS in WebGUI. Timelord rewards will show up as `0.005 MMX` of type `VDF_REWARD`. Not necessarily all blocks. Depends on farmer verifying timelord reward, if close to 5sec verify VDF limit.
+How do you know if you are fastest timelord. Ultimate indicator is very easy. There is a wallet address set up as 'Farmer Reward Address' target in SETTINGS in WebGUI. Timelord rewards will show up as `0.01 MMX` of type `VDF_REWARD`. Not necessarily all blocks. Depends on farmer verifying timelord reward, if close to 5sec verify VDF limit.
 
 Another indicator is looking for `Broadcasting VDF for height x` messages in NODE / LOG / ROUTER tab in WebGUI. Not given you are the fastest timelord. But you are close to the threshold, and broadcasting VDF.
 
