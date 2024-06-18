@@ -126,7 +126,7 @@ One way to look at 3x or 2x VDF streams:
 
 Default settings have timelord creating 3x VDF streams, and node verifying 3x VDF streams. But both can choose not to, independent of each other.
 
-Result is that if either fastest timelord, or node that wins a block, do not create/verify 3rd VDF stream. No timelord reward (0.005 MMX) is given. Timelord reward do not affect amount of MMX given to node on block win.
+Result is that if either fastest timelord, or node that wins a block, do not create/verify 3rd VDF stream. No timelord reward (0.01 MMX) is given. Timelord reward do not affect amount of MMX given to node on block win.
 
 Timelord rewards exists to incentivize that fastest possible timelords runs on network (security). No issue if less powerful nodes choose not to verify 3rd VDF stream (5sec verify edge). Beneficial if other systems leave on default, and verify 3x VDF streams.
 
