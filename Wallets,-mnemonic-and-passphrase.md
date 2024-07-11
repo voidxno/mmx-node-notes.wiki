@@ -2,6 +2,8 @@ A look at MMX wallets, mnemonic and passphrase.
 
 _**IMPORTANT:**_ _My own understanding, using mmx-node. I take no responsibility for content. When it comes to crypto and wallets, YOU need to educate yourself. As always, NEVER share your mnemonic or passphrase with others._
 
+_**IMPORTANT:**_ _Default parameters or WebGUI/CLI elements might change before mainnet. Core wallet logic though, close to zero chance of change. Should that happen, I will strive to communicate and update article._
+
 ## TLDR;
 
 - **BACKUP** (securely) both **24-words mnemonic** AND **passphrase** (if used)
@@ -139,6 +141,18 @@ Be aware of ('missing' funds):
 Your wallet is still key to control all those Index[x] addresses. But wallet will only enumerate number of addresses it was specified with.
 
 So, if missing funds on a wallet. Make sure it is not issue above, by recreating wallet with at least number of addresses that have seen activity.
+
+## Account Index
+
+_NOTE: Only an explanation that accounts within a wallet technically exists. Not needed in normal usage._
+
+The 'Account' word can mislead in this context. Each wallet listed in WebGUI are also 'Accounts'. What we are talking about here is 'Account Index' **within a wallet**.
+
+Not to be confused with the `account` index number assigned to a wallet starting at `Wallet #100` (or `#0` if `wallet.dat`). That is just a counter with no significance. Only for mmx-node itself to number the wallets it finds in `Wallet.json`.
+
+Account Index here is the `index` property assigned to `0` (default), on each wallet created by mmx-node. Written as `"index": 0,` on each wallet entry in `Wallet.json`. That property has an effect of generating a unique set of addresses for that wallet. Or more specifically, that wallets account index.
+
+Unless you have a very specific need of this logic. Ignore it, let it stay at `0` (default).
 
 ## Incentives
 
