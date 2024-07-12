@@ -34,6 +34,9 @@ Look [Find elements](#find-elements) on how to find information above.
 
 You can also backup (securely), the `.dat` file, that represents the wallet. Not really needed. The 24-words mnemonic and passphrase (if used), are enough to recreate wallet. Also, if wallet was created with a passphrase. You still need passphrase to access wallet, in addition to `.dat` file.
 
+> [!TIP]
+> Topics in this article can be tricky to get a grip on. Try asking an LLM chatbot about _“BIP39 wallet standard”_, _“mnemonic”_ and _“passphrase”_. Converse, and you might get answers with angles that works better for you.
+
 ## Mnemonic
 
 _NOTE: Ignoring optional passphrase for now (25th word), that is next section._
