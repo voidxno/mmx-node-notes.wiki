@@ -40,21 +40,21 @@ Intel (P-core, E-core):
 | 12900KS (P-core) | ~**0.705** | 5.5 GHz | **38.8** MH/s | Nov2021 |
 | 13900KS (P-core) | ~**0.705** | 6.0 GHz | **42.3** MH/s | Sep2022 |
 | 14900KS (P-core) | ~**0.705** | 6.2 GHz | **43.7** MH/s | Oct2023 |
-| 285K/KS (P-core) | _tbd_ | _tbd_ | _tbd_ | 2H2024 |
+| 285K/KS (P-core) | _tbd_ | _tbd_ | _tbd_ | _2H2024_ |
 
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
 | :--- | :--- | :--- | :--- | :--- |
 | 12900KS (E-core) | ~**0.975** | 4.0 GHz | **39.0** MH/s | Nov2021 |
 | 13900KS (E-core) | ~**0.975** | 4.3 GHz | **41.9** MH/s | Sep2022 |
 | 14900KS (E-core) | ~**0.975** | 4.5 GHz | **43.9** MH/s | Oct2023 |
-| 285K/KS (E-core) | _tbd_ | _tbd_ | _tbd_ | 2H2024 |
+| 285K/KS (E-core) | _tbd_ | _tbd_ | _tbd_ | _2H2024_ |
 
 AMD (Zen4, Zen5-core):
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
 | :--- | :--- | :--- | :--- | :--- |
 | 5950X (Zen4-core) | ~**0.755** | 4.9 GHz | **37.0** MH/s | Nov2020 |
 | 7950X (Zen4-core) | ~**0.755** | 5.7 GHz | **43.0** MH/s | Sep2022 |
-| 9950X (Zen5-core) | _tbd_ |_tbd_ | _tbd_ | 2H2024 |
+| 9950X (Zen5-core) | _tbd_ |_5.7 GHz_ | _tbd_ | _Aug2024_ |
 
 In reality, will need to clock 3x ([or 2x](https://github.com/voidxno/mmx-node-notes/wiki/Optimizations-for-TimeLord#logic)) cores as high as possible (GHz). Keep it there, stable, cool it, 100% load, 24/7.
 
