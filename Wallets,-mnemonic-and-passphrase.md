@@ -74,7 +74,7 @@ Two consequences of BIP39 simplicity:
 Some use-cases:
 - Enhancing security with extra layer on top of 24-words mnemonic.
 - Have different wallets with same mnemonic, but different passphrases.
-- Separate funds, hidden wallets, thread scenario, different passphrases.
+- Separate funds, hidden wallets, threat scenario, different passphrases.
 
 ## Security
 
