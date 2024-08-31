@@ -9,7 +9,7 @@ _**IMPORTANT:**_ _Default parameters or WebGUI/CLI elements might change before 
 - **BACKUP** (securely) both **24-words mnemonic** AND **passphrase** (if used)
 - **NEVER share** your **mnemonic** or **passphrase** with others
 - Passphrase is not a global lock password for all your wallets
-- Passphrase is local, and part of the wallet you created
+- Passphrase is local to, and part of the wallet you created
 - Passphrase is optional, works like the 25th word of mnemonic
 - Identical 24-words mnemonic, with/without passphrase, are different wallets
 - **Take security seriously** (look [Security](#security))
