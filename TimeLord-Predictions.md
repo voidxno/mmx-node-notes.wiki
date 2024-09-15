@@ -6,7 +6,7 @@ Running a timelord is optional (default is disabled). Not needed to run a fully 
 
 ## TLDR;
 
-Fastest timelord predictions (as of **Apr2024**):
+Fastest timelord predictions (as of **Sep2024**):
 
 - Contenders: Intel/AMD CPUs with SHA extensions
 - Observed: ~**43.2** MH/s (continuous)
