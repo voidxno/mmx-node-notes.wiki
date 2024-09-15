@@ -26,7 +26,7 @@ Two elements decide speed of timelord:
 
 Leaves us with newest Intel/AMD CPUs that can clock 3x ([or 2x](https://github.com/voidxno/mmx-node-notes/wiki/Optimizations-for-TimeLord#logic)) cores the highest:
 - Intel 14th-gen (Raptor Lake)
-- AMD Ryzen 7000 series (Zen 4)
+- AMD Ryzen 7000/9000 series (Zen 4/5)
 
 _NOTE: [eBACS](https://bench.cr.yp.to) have [SHA256 efficiency benchmarks](https://bench.cr.yp.to/impl-hashblocks/sha256.html) for different CPU architectures with SHA extensions (dolbeau/amd64-sha)._
 
