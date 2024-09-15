@@ -30,7 +30,7 @@ Leaves us with newest Intel/AMD CPUs that can clock 3x ([or 2x](https://github.c
 
 _NOTE: [eBACS](https://bench.cr.yp.to) have [SHA256 efficiency benchmarks](https://bench.cr.yp.to/impl-hashblocks/sha256.html) for different CPU architectures with SHA extensions (dolbeau/amd64-sha)._
 
-## Today (Apr2024)
+## Today (Sep2024)
 
 To illustrate, ignoring overclocking, using max single-core boost from specifications.
 
@@ -49,12 +49,13 @@ Intel (P-core, E-core):
 | 14900KS (E-core) | ~**0.975** | 4.5 GHz | **43.9** MH/s | Oct2023 |
 | 285K/KS (E-core) | _tbd_ | _tbd_ | _tbd_ | _2H2024_ |
 
-AMD (Zen4, Zen5-core):
+AMD (Zen4, Zen5, Zen6-core):
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
 | :--- | :--- | :--- | :--- | :--- |
 | 5950X (Zen4-core) | ~**0.755** | 4.9 GHz | **37.0** MH/s | Nov2020 |
 | 7950X (Zen4-core) | ~**0.755** | 5.7 GHz | **43.0** MH/s | Sep2022 |
-| 9950X (Zen5-core) | _tbd_ |_5.7 GHz_ | _tbd_ | _Aug2024_ |
+| 9950X (Zen5-core) | ~**0.715** | 5.7 GHz | **40.8** MH/s | Aug2024 |
+| _tbd_ (Zen6-core) | _tbd_ | _tbd_ | _tbd_ | _tbd_ |
 
 In reality, will need to clock 3x ([or 2x](https://github.com/voidxno/mmx-node-notes/wiki/Optimizations-for-TimeLord#logic)) cores as high as possible (GHz). Keep it there, stable, cool it, 100% load, 24/7.
 
@@ -64,9 +65,9 @@ Observed: ~**43** MH/s (continuous)
 
 ## Future (2024/2025)
 
-Next interesting development will be new CPU architectures and node changes:
+Next interesting CPU architecture and node developments:
 - Intel: Arrow Lake (15th-gen, Desktop)
-- AMD: Zen 5 (Ryzen 9000, Desktop)
+- AMD: Zen 6 (_tbd_, Desktop)
 
 Both Intel and AMD are cagey about real information on future CPU generations, up-to and including release.
 
@@ -75,6 +76,8 @@ Most relevant for timelord:
 - CPU core clock speed (running GHz)
 
 Previous changes in CPU architecture have shown that efficiency for SHA extensions usually changes for the better (SHA256 calculations per 0.1 GHz). Though, as illustrated by P-core and E-core on Intel 12/13/14th-gen (0.705 vs 0.975 MH/s/0.1GHz). Result is a balance between CPU core efficiency, pipeline architecture, resulting max GHz speed.
+
+Tied into this, current measurements of Zen5-core (0.715) SHA extensions efficiency are lower than Zen4-core (0.755). Looks to hold up, if not changed by future microcode or compiler updates. Probably an architectural decision.
 
 Intel Arrow Lake (15th-gen) should include [new SHA512 instructions](https://en.wikipedia.org/wiki/Intel_SHA_extensions). Implying changes to silicon logic for SHA extensions. Probably not now, but reworked AVX-512 ([AVX10](https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#AVX10)) are coming to both P-cores and E-cores. Server Xeon CPUs first, uncertain when laptop/desktop CPUs.
 
