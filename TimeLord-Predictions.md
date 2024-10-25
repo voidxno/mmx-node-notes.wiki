@@ -40,14 +40,14 @@ Intel (P-core, E-core):
 | 12900KS (P-core) | ~**0.705** | 5.5 GHz | **38.8** MH/s | Nov2021 |
 | 13900KS (P-core) | ~**0.705** | 6.0 GHz | **42.3** MH/s | Sep2022 |
 | 14900KS (P-core) | ~**0.705** | 6.2 GHz | **43.7** MH/s | Oct2023 |
-| 285K/KS (P-core) | _tbd_ | _tbd_ | _tbd_ | _2H2024_ |
+| 285K (P-core) | _tbd_ | 5.7 GHz | _tbd_ | Oct2024 |
 
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
 | :--- | :--- | :--- | :--- | :--- |
 | 12900KS (E-core) | ~**0.975** | 4.0 GHz | **39.0** MH/s | Nov2021 |
 | 13900KS (E-core) | ~**0.975** | 4.3 GHz | **41.9** MH/s | Sep2022 |
 | 14900KS (E-core) | ~**0.975** | 4.5 GHz | **43.9** MH/s | Oct2023 |
-| 285K/KS (E-core) | _tbd_ | _tbd_ | _tbd_ | _2H2024_ |
+| 285K (E-core) | _tbd_ | 4.6 GHz | _tbd_ | Oct2024 |
 
 AMD (Zen4, Zen5, Zen6-core):
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
