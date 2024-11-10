@@ -55,7 +55,7 @@ AMD (Zen4, Zen5, Zen6-core):
 | 5950X (Zen4-core) | ~**0.755** | 4.9 GHz | **37.0** MH/s | Nov2020 |
 | 7950X (Zen4-core) | ~**0.755** | 5.7 GHz | **43.0** MH/s | Sep2022 |
 | 9950X (Zen5-core) | ~**0.715** | 5.7 GHz | **40.8** MH/s | Aug2024 |
-| _tbd_ (Zen6-core) | _tbd_ | _tbd_ | _tbd_ | _tbd_ |
+| _tbd_ (Zen6-core) | _tbd_ | _tbd_ | _tbd_ | _Q42026_ |
 
 In reality, will need to clock 3x ([or 2x](https://github.com/voidxno/mmx-node-notes/wiki/Optimizations-for-TimeLord#logic)) cores as high as possible (GHz). Keep it there, stable, cool it, 100% load, 24/7.
 
