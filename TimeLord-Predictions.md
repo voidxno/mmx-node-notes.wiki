@@ -34,20 +34,22 @@ _NOTE: [eBACS](https://bench.cr.yp.to) have [SHA256 efficiency benchmarks](https
 
 To illustrate, ignoring overclocking, using max single-core boost from specifications.
 
-Intel (P-core, E-core):
-| | MH/s/0.1GHz | Max boost | TimeLord | Release |
-| :--- | :--- | :--- | :--- | :--- |
-| 12900KS (P-core) | ~**0.705** | 5.5 GHz | **38.8** MH/s | Nov2021 |
-| 13900KS (P-core) | ~**0.705** | 6.0 GHz | **42.3** MH/s | Sep2022 |
-| 14900KS (P-core) | ~**0.705** | 6.2 GHz | **43.7** MH/s | Oct2023 |
-| 285K (P-core) | _tbd_ | 5.7 GHz | _tbd_ | Oct2024 |
-
+Intel (E-core, P-core):
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
 | :--- | :--- | :--- | :--- | :--- |
 | 12900KS (E-core) | ~**0.975** | 4.0 GHz | **39.0** MH/s | Nov2021 |
 | 13900KS (E-core) | ~**0.975** | 4.3 GHz | **41.9** MH/s | Sep2022 |
 | 14900KS (E-core) | ~**0.975** | 4.5 GHz | **43.9** MH/s | Oct2023 |
-| 285K (E-core) | _tbd_ | 4.6 GHz | _tbd_ | Oct2024 |
+| 285K (E-core) | ~**1.320** | 4.6 GHz | **60.7** MH/s | Oct2024 |
+| _tbd_ (E-core) | _tbd_ | _tbd_ | _tbd_ | _tbd_ |
+
+| | MH/s/0.1GHz | Max boost | TimeLord | Release |
+| :--- | :--- | :--- | :--- | :--- |
+| 12900KS (P-core) | ~**0.705** | 5.5 GHz | **38.8** MH/s | Nov2021 |
+| 13900KS (P-core) | ~**0.705** | 6.0 GHz | **42.3** MH/s | Sep2022 |
+| 14900KS (P-core) | ~**0.705** | 6.2 GHz | **43.7** MH/s | Oct2023 |
+| 285K (P-core) | ~**0.905** | 5.7 GHz | **51.5** MH/s | Oct2024 |
+| _tbd_ (P-core) | _tbd_ | _tbd_ | _tbd_ | _tbd_ |
 
 AMD (Zen4, Zen5, Zen6-core):
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
@@ -110,10 +112,12 @@ Max timelord speed, [VDF Verify Calculator](https://voidxno.github.io/mmx-node-n
 | Hardware | 3x VDF streams | 2x VDF streams |
 | :--- | :--- | :--- |
 | GPU: Nvidia GT 1030 | 55 MH/s | 83 MH/s |
-| GPU: Nvidia RTX 3050 | 134 MH/s | 202 MH/s |
-| GPU: AMD Radeon 780M | 151 MH/s | 227 MH/s
-| CPU: AMD 7840U 28W | 95 MH/s | 143 MH/s |
+| GPU: Nvidia RTX 3050 | 284 MH/s | 427 MH/s |
+| GPU: Intel 265K (iGPU) | 45 MH/s | 68 MH/s |
+| GPU: AMD 7840U (iGPU) | 182 MH/s | 273 MH/s |
+| CPU: AMD 7840U | 99 MH/s | 148 MH/s |
 | CPU: Intel 13900KS | 163 MH/s | 244 MH/s |
+| CPU: Intel 265K | 252 MH/s | 379 MH/s |
 
 More user measurements of GPU/iGPUs can be found in TestnetX tabs of [limsandy's spreadsheet](https://docs.google.com/spreadsheets/d/1NlK-dq7vCbX4NHzrOloyy4ylLW-fdXjuT8468__SF64/).
 
