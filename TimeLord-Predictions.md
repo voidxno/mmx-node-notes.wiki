@@ -1,4 +1,4 @@
-Current state and predictions of TimeLord speeds. Fun reading the future, and failing spectacularly.
+Current state and predictions of TimeLord speeds. Fun reading the future, and [failing](https://discord.com/channels/852982773963161650/1026219599311675493/1307377841070932009) spectacularly.
 
 If needed, read [Optimizations for TimeLord](https://github.com/voidxno/mmx-node-notes/wiki/Optimizations-for-TimeLord) for technical background and elements of timelord logic.
 
@@ -6,13 +6,13 @@ Running a timelord is optional (default is disabled). Not needed to run a fully 
 
 ## TLDR;
 
-Fastest timelord predictions (as of **Sep2024**):
+Fastest timelord predictions (as of **Nov2024**):
 
 - Contenders: Intel/AMD CPUs with SHA extensions
-- Observed: ~**43.2** MH/s (continuous)
-- Observed: ~**43.5** MH/s (peak)
-- Future: ~**45-55** MH/s (2024/2025)
-- Extremes: Nvidia GT 1030 can handle a [theoretical 14900KS 11.8 GHz](#uncertainties-peaks) (83 MH/s) timelord
+- Observed: ~**59.5** MH/s (continuous)
+- Observed: ~**60.2** MH/s (peak)
+- Future: ~**60-70** MH/s (2025)
+- Extremes: Nvidia GT 1030 can handle a theoretical 83 MH/s timelord
 
 _NOTE: These are guestimates. [Calculate yourself](https://voidxno.github.io/mmx-node-notes/vdf_verify_calc) and evaluate your nodes hardware to [verify VDF](#perspective-verify-vdf) within 5sec._
 
@@ -25,50 +25,48 @@ Two elements decide speed of timelord:
 - CPU core clock speed (running GHz)
 
 Leaves us with newest Intel/AMD CPUs that can clock 3x ([or 2x](https://github.com/voidxno/mmx-node-notes/wiki/Optimizations-for-TimeLord#logic)) cores the highest:
-- Intel 14th-gen (Raptor Lake)
+- Intel Ultra 200S series (15th-gen, Arrow Lake)
 - AMD Ryzen 7000/9000 series (Zen 4/5)
 
 _NOTE: [eBACS](https://bench.cr.yp.to) have [SHA256 efficiency benchmarks](https://bench.cr.yp.to/impl-hashblocks/sha256.html) for different CPU architectures with SHA extensions (dolbeau/amd64-sha)._
 
-## Today (Sep2024)
+## Today (Nov2024)
 
 To illustrate, ignoring overclocking, using max single-core boost from specifications.
 
-Intel (E-core, P-core):
+Intel (E-core):
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
 | :--- | :--- | :--- | :--- | :--- |
 | 12900KS (E-core) | ~**0.975** | 4.0 GHz | **39.0** MH/s | Nov2021 |
 | 13900KS (E-core) | ~**0.975** | 4.3 GHz | **41.9** MH/s | Sep2022 |
 | 14900KS (E-core) | ~**0.975** | 4.5 GHz | **43.9** MH/s | Oct2023 |
 | 285K (E-core) | ~**1.320** | 4.6 GHz | **60.7** MH/s | Oct2024 |
-| _tbd_ (E-core) | _tbd_ | _tbd_ | _tbd_ | _tbd_ |
 
+Intel (P-core):
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
 | :--- | :--- | :--- | :--- | :--- |
 | 12900KS (P-core) | ~**0.705** | 5.5 GHz | **38.8** MH/s | Nov2021 |
 | 13900KS (P-core) | ~**0.705** | 6.0 GHz | **42.3** MH/s | Sep2022 |
 | 14900KS (P-core) | ~**0.705** | 6.2 GHz | **43.7** MH/s | Oct2023 |
 | 285K (P-core) | ~**0.905** | 5.7 GHz | **51.5** MH/s | Oct2024 |
-| _tbd_ (P-core) | _tbd_ | _tbd_ | _tbd_ | _tbd_ |
 
-AMD (Zen4, Zen5, Zen6-core):
+AMD (Zen4, Zen5):
 | | MH/s/0.1GHz | Max boost | TimeLord | Release |
 | :--- | :--- | :--- | :--- | :--- |
 | 5950X (Zen4-core) | ~**0.755** | 4.9 GHz | **37.0** MH/s | Nov2020 |
 | 7950X (Zen4-core) | ~**0.755** | 5.7 GHz | **43.0** MH/s | Sep2022 |
 | 9950X (Zen5-core) | ~**0.715** | 5.7 GHz | **40.8** MH/s | Aug2024 |
-| _tbd_ (Zen6-core) | _tbd_ | _tbd_ | _tbd_ | _Q4 2026_ |
 
 In reality, will need to clock 3x ([or 2x](https://github.com/voidxno/mmx-node-notes/wiki/Optimizations-for-TimeLord#logic)) cores as high as possible (GHz). Keep it there, stable, cool it, 100% load, 24/7.
 
 A lot is up to cooling commitment, together with luck of draw on CPU silicon quality. With segmentation and binning done directly by Intel/AMD these days (product SKUs). Top-end SKUs, like Intel KS editions, do not give much headroom. Except if exotic cooling, like LN2 (liquid nitrogen).
 
-Observed: ~**43** MH/s (continuous)
+Observed: ~**59.5** MH/s (continuous)
 
-## Future (2024/2025)
+## Future (2025)
 
 Next interesting CPU architecture and node developments:
-- Intel: Arrow Lake (15th-gen, Desktop)
+- Intel: Nova Lake (_tbd_, Desktop)
 - AMD: Zen 6 (_tbd_, Desktop)
 
 Both Intel and AMD are cagey about real information on future CPU generations, up-to and including release.
@@ -77,27 +75,31 @@ Most relevant for timelord:
 - CPU core efficiency (MH/s per 0.1 GHz)
 - CPU core clock speed (running GHz)
 
-Previous changes in CPU architecture have shown that efficiency for SHA extensions usually changes for the better (SHA256 calculations per 0.1 GHz). Though, as illustrated by P-core and E-core on Intel 12/13/14th-gen (0.705 vs 0.975 MH/s/0.1GHz). Result is a balance between CPU core efficiency, pipeline architecture, resulting max GHz speed.
+Previous changes in CPU architecture have shown that efficiency for SHA extensions usually change for the better (SHA256 calculations per 0.1 GHz). Intel's 285K E-core (1.320) efficiency increase compared to 14900KS E-core (0.975) was a [surprise](https://discord.com/channels/852982773963161650/1026219599311675493/1307377841070932009). Existing E-core efficiency (0.975) vs P-cores (0.705) was already best in class.
 
-Tied into this, current measurements of Zen5-core (0.715) SHA extensions efficiency are lower than Zen4-core (0.755). Looks to hold up, if not changed by future microcode or compiler updates. Probably an architectural decision.
+Increase is not a given though. Measurements of Zen5-core (0.715) SHA extensions efficiency are lower than Zen4-core (0.755). Probably an architectural decision.
 
-Intel Arrow Lake (15th-gen) should include [new SHA512 instructions](https://en.wikipedia.org/wiki/Intel_SHA_extensions). Implying changes to silicon logic for SHA extensions. Probably not now, but reworked AVX-512 ([AVX10](https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#AVX10)) are coming to both P-cores and E-cores. Server Xeon CPUs first, uncertain when laptop/desktop CPUs.
+Digital circuits have physical limits with trade-offs between CPU cycles needed and max clock frequency. There is a reason why P-cores have higher boost clock (5.7 GHz) than E-cores (4.6 GHz). But at the same time SHA extensions efficiency are lower for P-cores (0.905) vs E-cores (1.320).
 
-More interesting are rumored new P-cores without hyperthreading (Intel 15th-gen, Desktop). And base/boost clocks lower than previous generation (14th-gen). That could signal reworked P-cores with SHA extensions somewhere between existing 0.705 and 0.975 (P-core, E-core, MH/s/0.1GHz).
+New desktop CPU architectures are not planned for release by Intel or AMD in 2025. Might get refreshes with somewhat higher clocks, but standstill on IPC and SHA extensions efficiency.
 
-Taking possible single-threaded IPC uplift for SHA extensions. Together with uncertainty of new base/boost CPU clock. Cannot see more than 5%-20% (maximum) uplift for timelord speed. In a reverse case we could see standstill at 0%.
+Even when we get new desktop CPU architectures in future (Nova Lake, Zen 6). Efficiency will be a question of physical limits depending on architecture and node. After that, what CPU clock speed is possible.
 
-Prediction: ~**45-55** MH/s (continuous)
+With a starting point of ~60 MH/s for Intel 285K (E-core, 4.6 GHz). Possible CPU refreshes and overclock cooling. Up to 20% on top of starting point through 2025.
+
+Prediction: ~**60-70** MH/s (continuous)
 
 ## Uncertainties (peaks)
 
 It is possible we will get short peaks of someone running a timelord with exotic cooling. Trying to make a record timelord speed until CPU crashes, or empty of LN2 (liquid nitrogen).
 
-Quick math from [HWBOT](https://hwbot.org) Geekbench5 [single](https://hwbot.org/benchmark/geekbench5_-_single_core/) and [multi-core](https://hwbot.org/benchmark/geekbench5_-_multi_core/) records. Intel 14900K/KS at about 8.0 GHz (single), 7.5 GHz (multi-core). Those are usually records done with LN2 cooling. Just enough to run the benchmark.
+One way to guestimate is to browse [HWBOT](https://hwbot.org/hardware/processors) Geekbench6 [single](https://hwbot.org/benchmark/geekbench6_-_single_core/) and [multi-core](https://hwbot.org/benchmark/geekbench6_-_multi_core/) records.
 
-A timelord needs at least 2x cores. With the benefit of the doubt, say someone manages to run an **Intel 14th-gen at 8.0 GHz** with 3x cores for a short while. Result: **56.4** MH/s.
+Problem is getting E-core only overclocks for Intel 285K. We have P-core at about 7.0 GHz (single), 7.0 GHz (multi-core). A few internet mentions looks to have E-core overclock limit/wall around 5.1 GHz. These are usually records done with LN2 cooling. Just enough to run the benchmark.
 
-Even verifying 3x VDF streams, the Nvidia GT 1030 below will handle it. Set node to only verify 2x VDF streams. Would need an **Intel 14th-gen at +11.8 GHz (83 MH/s)** to make a **GT 1030 go over 5sec** on VDF verify.
+A timelord needs at least 2x cores. With the benefit of doubt, say someone manages to run **Intel 285K P-cores at 7.0 GHz** or **E-cores at 5.1 GHz**. Results: **63.3** and **67.3** MH/s.
+
+Verifying 2x VDF streams, the Nvidia GT 1030 below will handle it. Would need **P-cores at 9.1 GHz**, or **E-cores at 6.3 GHz** (83 MH/s) to make a **GT 1030 go over 5sec** on VDF verify.
 
 More probable with continuous timelord speeds mentioned above. Want to be absolutely safe, use hardware with some headroom.
 
