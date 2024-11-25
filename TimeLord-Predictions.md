@@ -9,8 +9,8 @@ Running a timelord is optional (default is disabled). Not needed to run a fully 
 Fastest timelord predictions (as of **Nov2024**):
 
 - Contenders: Intel/AMD CPUs with SHA extensions
-- Observed: ~**59.5** MH/s (continuous)
-- Observed: ~**60.2** MH/s (peak)
+- Observed: ~**62.5** MH/s (continuous)
+- Observed: ~**62.7** MH/s (peak)
 - Future: ~**60-70** MH/s (2025)
 - Extremes: Nvidia GT 1030 can handle a theoretical 83 MH/s timelord
 
@@ -61,7 +61,7 @@ In reality, will need to clock 3x ([or 2x](https://github.com/voidxno/mmx-node-n
 
 A lot is up to cooling commitment, together with luck of draw on CPU silicon quality. With segmentation and binning done directly by Intel/AMD these days (product SKUs). Top-end SKUs, like Intel KS editions, do not give much headroom. Except if exotic cooling, like LN2 (liquid nitrogen).
 
-Observed: ~**59.5** MH/s (continuous)
+Observed: ~**62.5** MH/s (continuous)
 
 ## Future (2025)
 
