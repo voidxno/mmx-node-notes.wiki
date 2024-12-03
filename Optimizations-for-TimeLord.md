@@ -97,11 +97,11 @@ Testing of AMD Zen4-core (7000-series), and Zen5-core (9000-series) gives **0.75
 
 Intel's 15th-gen E-cores efficiency increase was a surprise (1.320, vs 0.975 before). Making it the best known choice for now. Previous generations had Intel/AMD much closer (for this specific use-case). In the end, an overclocking race.
 
-Fastest timelord speeds observed on testnets (as of **Nov2024**):
+Fastest timelord speeds observed on testnets (as of **Des2024**):
 
 | Continuous | Peak |
 | :--- | :--- |
-| ~**62.5** MH/s | ~**62.7** MH/s |
+| ~**63.5** MH/s | ~**63.8** MH/s |
 
 ### Linux or Windows
 
