@@ -9,9 +9,9 @@ Running a timelord is optional (default is disabled). Not needed to run a fully 
 Fastest timelord predictions (as of **Dec2024**):
 
 - Contenders: Intel/AMD CPUs with SHA extensions
-- Observed: ~**67.7** MH/s (continuous)
-- Observed: ~**68.0** MH/s (peak)
-- Future: ~**65-70** MH/s (2025)
+- Observed: ~**69.7** MH/s (continuous)
+- Observed: ~**70.0** MH/s (peak)
+- Future: ~**70-75** MH/s (2025)
 - Extremes: Nvidia GT 1030 can handle a theoretical 83 MH/s timelord
 
 _NOTE: These are guestimates. [Calculate yourself](https://voidxno.github.io/mmx-node-notes/vdf_verify_calc) and evaluate your nodes hardware to [verify VDF](#perspective-verify-vdf) within 5sec._
@@ -61,7 +61,7 @@ In reality, will need to clock 3x ([or 2x](https://github.com/voidxno/mmx-node-n
 
 A lot is up to cooling commitment, together with luck of draw on CPU silicon quality. With segmentation and binning done directly by Intel/AMD these days (product SKUs). Top-end SKUs, like Intel KS editions, do not give much headroom. Except if exotic cooling, like LN2 (liquid nitrogen).
 
-Observed: ~**67.7** MH/s (continuous)
+Observed: ~**69.7** MH/s (continuous)
 
 ## Future (2025)
 
@@ -87,7 +87,7 @@ Even when we get new desktop CPU architectures in future (Nova Lake, Zen 6). Eff
 
 With a starting point of ~60 MH/s for Intel 285K (E-core, 4.6 GHz). Possible CPU refreshes and overclock cooling. Up to 20% on top of starting point through 2025.
 
-Prediction: ~**60-70** MH/s (continuous)
+Prediction: ~**70-75** MH/s (continuous)
 
 ## Uncertainties (peaks)
 
@@ -95,9 +95,9 @@ It is possible we will get short peaks of someone running a timelord with exotic
 
 One way to guestimate is to browse [HWBOT](https://hwbot.org/hardware/processors) Geekbench6 [single](https://hwbot.org/benchmark/geekbench6_-_single_core/) and [multi-core](https://hwbot.org/benchmark/geekbench6_-_multi_core/) records.
 
-Problem is getting E-core only overclocks for Intel 285K. We have P-core at about 7.0 GHz (single), 7.0 GHz (multi-core). A few internet mentions looks to have E-core overclock limit/wall around 5.1 GHz. These are usually records done with LN2 cooling. Just enough to run the benchmark.
+Problem is getting E-core only overclocks for Intel 285K. We have P-core at about 7.0 GHz (single), 7.0 GHz (multi-core). A few internet mentions looks to have E-core overclock limit/wall around 5.3 GHz. These are usually records done with LN2 cooling. Just enough to run the benchmark.
 
-A timelord needs at least 2x cores. With the benefit of doubt, say someone manages to run **Intel 285K P-cores at 7.0 GHz** or **E-cores at 5.1 GHz**. Results: **63.3** and **67.3** MH/s.
+For some reason Intel looks to have left more overclock headroom on E-cores than usual. Observed timelords have probably reached 5.3 GHz. A timelord needs at least 2x cores. With the benefit of doubt, say someone manages to run **Intel 285K P-cores at 7.0 GHz** or **E-cores at 5.5 GHz**. Results: **63.3** and **72.6** MH/s.
 
 Verifying 2x VDF streams, the Nvidia GT 1030 below will handle it. Would need **P-cores at 9.1 GHz**, or **E-cores at 6.3 GHz** (83 MH/s) to make a **GT 1030 go over 5sec** on VDF verify.
 
