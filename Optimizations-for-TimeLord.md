@@ -101,7 +101,7 @@ Fastest timelord speeds observed on testnets (as of **Dec2024**):
 
 | Continuous | Peak |
 | :--- | :--- |
-| ~**67.7** MH/s | ~**68.0** MH/s |
+| ~**69.7** MH/s | ~**70.0** MH/s |
 
 ### Linux or Windows
 
