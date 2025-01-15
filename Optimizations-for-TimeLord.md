@@ -1,3 +1,7 @@
+_**UPDATE (02jan2025):**_ _A new logic for VDF create (TimeLord) was introduced with mainnet-rc (release candidate). VDF stream count was reduced from 3x/2x to 1x. I.e., only 1x CPU core needed for TimeLord logic going forward. Article will be tuned to reflect this when time._
+
+---
+
 Running a TimeLord is optional (default is disabled). Not needed to run a fully functional node.
 
 Blockchain, as a whole, need at least one active timelord to move forward. A few more, spread around, is preferred for redundancy and security.
