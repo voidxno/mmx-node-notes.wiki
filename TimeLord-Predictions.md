@@ -1,4 +1,4 @@
-_**UPDATE (02jan2025):**_ _A new logic for VDF create (TimeLord) was introduced with mainnet-rc (release candidate). VDF stream count was reduced from 3x/2x to 1x. I.e., only 1x CPU core needed for TimeLord logic going forward. Article will be tuned to reflect this when time._
+_**UPDATE (02jan2025):**_ _A new logic for VDF create (TimeLord) was introduced with mainnet-rc (release candidate). VDF stream count was reduced from 3x/2x to 1x. I.e., <ins>**only 1x CPU core needed for TimeLord logic going forward**</ins>. Article will be tuned to reflect this when time._
 
 ---
 
