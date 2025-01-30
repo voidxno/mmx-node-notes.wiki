@@ -2,8 +2,6 @@ A look at MMX wallets, mnemonic and passphrase.
 
 _**IMPORTANT:**_ _My own understanding, using mmx-node. I take no responsibility for content. When it comes to crypto and wallets, YOU need to educate yourself. As always, NEVER share your mnemonic or passphrase with others._
 
-_**IMPORTANT:**_ _Default parameters or WebGUI/CLI elements might change before mainnet. Core wallet logic though, close to zero chance of change. Should that happen, I will strive to communicate and update article._
-
 ## TLDR;
 
 - **BACKUP** (securely) both **24-words mnemonic** AND **passphrase** (if used)
@@ -156,31 +154,6 @@ Not to be confused with the `account` index number assigned to a wallet starting
 Account Index here is the `index` property assigned to `0` (default), on each wallet created by mmx-node. Written as `"index": 0,` on each wallet entry in `Wallet.json`. That property has an effect of generating a unique set of addresses for that wallet. Or more specifically, that wallets account index.
 
 Unless you have a very specific need of this logic. Ignore it, let it stay at `0` (default).
-
-## Incentives
-
-MMX started with incentivized rewards in testnet8. Look Roadmap in [README.md](https://github.com/madMAx43v3r/mmx-node/blob/master/README.md) on GitHub.
-
-Important part:
-- _"A fixed reward of 0.5 MMX per block win on incentivized testnets will be given on mainnet genesis."_
-
-A few facts:
-- Only normal block wins count, not Virtual Plots
-- Each incentivized testnet has a from-to height
-- The testnet reward amount from block win is irrelevant
-- You get a fixed reward of 0.5 MMX on mainnet genesis
-- Multiplied by the number of block wins you got
-- Reward will be allocated to reward address of block win
-- Use regular wallet addresses as reward address
-- Play as much you want with MMX you win in testnet
-
-You can find an overview of current addresses and number of rewards [here](https://github.com/madMAx43v3r/mmx-node/tree/master/data/) (GitHub). Both in `.txt` and `.json`. Nothing is hidden, all is transparent, for proof of genesis.
-
-To 'claim' your incentivized rewards on mainnet. Recreate the wallet that control the address which you sent your block win rewards to in testnet (Farmer Reward Address). That address will have 0.5 MMX multiplied by number of incentivized block wins. Ready and available from block 0 on mainnet (genesis).
-
-The address you send your testnet rewards to must be a regular wallet address. Wallet main address (Index[0]), or one of the Index[x] addresses. You cannot use a contract as a reward address. One case of it in testnet12 was solved. Will not always be possible. Use regular wallet addresses.
-
-If you organized your Farmer Reward Address to other than main address of wallet. Remember to recreate wallet in mainnet with number of addresses needed. To see those funds (look [Addresses](#addresses)).
 
 ## .dat files
 
