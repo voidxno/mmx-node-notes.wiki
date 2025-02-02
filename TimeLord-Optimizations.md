@@ -1,7 +1,3 @@
-_**UPDATE (02jan2025):**_ _A new logic for VDF create (TimeLord) was introduced with mainnet-rc (release candidate). VDF stream count was reduced from 3x/2x to 1x. I.e., <ins>**only 1x CPU core needed for TimeLord logic going forward**</ins>. Article will be tuned to reflect this when time._
-
----
-
 Running a TimeLord is optional (default is disabled). Not needed to run a fully functional node.
 
 Blockchain, as a whole, need at least one active timelord to move forward. A few more, spread around, is preferred for redundancy and security.
@@ -10,25 +6,28 @@ If you want to contribute by running one, check [requirements](#requirements) be
 
 No more is needed. Standard Linux compile and Windows binaries gives good performance for a timelord. Unless you want to optimize for fastest timelord, or the fun of it.
 
+_**IMPORTANT:**_ _Trying to be fastest TimeLord is not easy. YOU need to decide if worth it. **Overclock at your own risk, CPU can degrade**. Information shared here, is to **best of my knowledge as of Jan2025**._
+
 ## TLDR;
 
-I want to run a [fast timelord](https://github.com/voidxno/mmx-node-notes/wiki/TimeLord-Predictions):
-* Use Linux or Windows
-* Compile with [AVX baseline](#optimize-source-code-avx-vs-sse42)
+I want to run [fastest timelord](https://github.com/voidxno/mmx-node-notes/wiki/TimeLord-Predictions):
+* Intel Ultra 200S series, E-core (15th-gen, Arrow Lake)
+* Use [Linux](#linux-or-windows) and [GCC](#optimize-compiler)
+* Compile with [AVX](#optimize-compiler-options-avx-vs-sse42)
+* Compile with [15th-gen E-core optimized code](#optimize-source-code-architecture)
+* [Isolate](#optimize-isolate-thread) 1x CPU core to timelord process thread
 * Have a GPU/iGPU verify VDF
-* Clock CPU as high as possible
+* [Clock 1x CPU core](#optimize-cpu-speed) as high as possible
 
-_NOTE: Optimize and overclock at your own risk._
+_NOTE: Optimize and **overclock at your own risk**._
 
 ## Logic
 
 A timelord performs a very simple mathematical operation (SHA256, Secure Hash Algorithm). It is performed recursively and cannot be parallelized. Previous result is needed, before repeating, as fast as possible. Like a very specific mathematical single-threaded benchmark.
 
-Timelord runs 3x of these operations, VDF (verifiable delay function) streams, in parallel. But their individual workload cannot be parallelized more.
+Timelord runs 1x of these operations, creating a VDF (verifiable delay function) stream.
 
-A third VDF stream was introduced for on-chain timelord rewards with testnet10. Can be turned off, leaving 2x VDF streams. Still possible to be fastest timelord, but no timelord rewards will be given.
-
-Only fastest timelord, at any time, produces VDF for block being created. And can receive a timelord reward.
+Only fastest timelord, at any time, produces VDF for block being created. A reward of 0.2 MMX is given every 20 blocks to fastest timelord. Potentially 86.4 MMX per day. Be aware of [overtaking caveat](#fastest-timelord) for fastest timelord.
 
 ## Requirements
 
@@ -65,11 +64,11 @@ _NOTE: Optimize and overclock at your own risk._
 
 ### Test Environment
 
-**CPU:** Intel Ultra 200S series (15th-gen, Arrow Lake)<br>
+**CPU:** Intel Ultra 200S series, 265K (15th-gen, Arrow Lake)<br>
 **GPU:** Nvidia RTX 3050 8GB (GA106)<br>
 **OS:** Ubuntu 24.10 (Oracular Oriole)<br>
 **OS:** Windows 10 (22H2)<br>
-**mmx-node:** v0.12.8 (+ [AVX](#optimize-source-code-avx-vs-sse42))
+**mmx-node:** v1.1.7 (+ [AVX](#optimize-compiler-options-avx-vs-sse42), + [optimized code](#optimize-source-code-architecture))
 
 Most instructions below are transferable to AMD.
 
@@ -81,35 +80,35 @@ Current blockchain network speed, fastest timelord, is found in NODE / VDF Speed
 
 To make it easier to measure own improvements, baseline numbers, compare with others. It is recommended to measure MH/s speed per 0.1 GHz (**MH/s/0.1GHz**). Yes, absolute speed is the end goal. But timelord speed, at least observed for now, is linear given CPU GHz. A 2-step process is recommended:
 1. Optimize for best possible MH/s/0.1GHz
-2. Clock 3x CPU cores as high as possible
+2. Clock 1x CPU core as high as possible
 
-In this case the Intel 15th-gen has had E-cores locked to 3.1 GHz (could be lower/higher, not important). We already know from [TimeLord Predictions](https://github.com/voidxno/mmx-node-notes/wiki/TimeLord-Predictions) that E-cores is the best option. Not always been so. Previous generations had P-cores as best, with hyperthreading and E-cores disabled (more on that [later](#optimize-cpu-speed)). Goal is to make optimization measurements easier and controlled.
+In this case the Intel 15th-gen has had an E-core locked to 3.3 GHz (could be lower/higher, not important). We already know from [TimeLord Predictions](https://github.com/voidxno/mmx-node-notes/wiki/TimeLord-Predictions) that E-core is the best option. Not always been so. Previous generations had P-core as best, with hyperthreading and E-cores disabled (more on that [later](#optimize-cpu-speed)). Goal is to make optimization measurements easier and controlled.
 
-Intel 13th-gen (v0.12.8 + [AVX](#optimize-source-code-avx-vs-sse42)):
+Intel 15th-gen (v1.1.7, + [AVX](#optimize-compiler-options-avx-vs-sse42), + [optimized code](#optimize-source-code-architecture)):
 
 | Environment | Measured | Locked Speed | Measured Per Unit |
 | :--- | :--- | :--- | :--- |
-| Ubuntu/gcc14 | 40.77 MH/s | /31 (3.1 GHz) | **1.315** MH/s/0.1GHz |
-| Ubuntu/Clang19 | 39.94 MH/s | /31 (3.1 GHz) | **1.288** MH/s/0.1GHz |
-| Windows/VC++ | 38.44 MH/s | /31 (3.1 GHz) | **1.240** MH/s/0.1GHz |
+| Ubuntu/gcc14 | 44.60 MH/s | /33 (3.3 GHz) | **1.351** MH/s/0.1GHz |
+| Ubuntu/Clang19 | 44.28 MH/s | /33 (3.3 GHz) | **1.342** MH/s/0.1GHz |
+| Windows/VC++ | tbd MH/s | /33 (3.3 GHz) | **tbd** MH/s/0.1GHz |
 
-These numbers represent absolute speed per 0.1 GHz, given the environment and tuning. Easy to compare against yourself or others. Top speed after that is dependent on how high you can clock 3x CPU cores (more on that [later](#optimize-cpu-speed)). In this case, 3x E-cores stable at **4.6** GHz, would give a timelord speed of ~**60.5** MH/s.
+These numbers represent absolute speed per 0.1 GHz, given the environment and tuning. Easy to compare against yourself or others. Top speed after that is dependent on how high you can clock 1x CPU core (more on that [later](#optimize-cpu-speed)). In this case, 1x E-core stable at **4.6** GHz, would give a timelord speed of ~**62.2** MH/s.
 
 As a sidenote. P-core numbers for 12/13/14th-gen Intel gives exact same performance per 0.1 GHz. Basically, no IPC (instructions per clock) uplift for SHA extensions between them (for this specific use-case). But 14th-gen have potential to clock highest.
 
 Testing of AMD Zen4-core (7000-series), and Zen5-core (9000-series) gives **0.755** and **0.715** MH/s/0.1GHz. Yes, a degradation in efficiency. Probably an architectural decision.
 
-Intel's 15th-gen E-cores efficiency increase was a surprise (1.320, vs 0.975 before). Making it the best known choice for now. Previous generations had Intel/AMD much closer (for this specific use-case). In the end, an overclocking race.
+Intel's 15th-gen E-cores efficiency increase was a surprise (1.352, vs 0.975 before). Making it the best known choice for now. Previous generations had Intel/AMD much closer (for this specific use-case). In the end, an overclocking race.
 
-Fastest timelord speeds observed on testnets (as of **Dec2024**):
+Fastest timelord speeds observed on testnets (as of **Jan2025**):
 
 | Continuous | Peak |
 | :--- | :--- |
-| ~**69.7** MH/s | ~**70.0** MH/s |
+| ~**72.0** MH/s | ~**72.7** MH/s |
 
 ### Linux or Windows
 
-Numbers above, in previous releases and CPU generations, have switched between Linux or Windows binary being fastest. With current source code, Linux (gcc14/Clang19) looks to have the edge.
+Numbers above, in previous releases and CPU generations, have switched between Linux or Windows binary being fastest. With current source code, Linux (gcc14) looks to have the edge.
 
 Instructions shown in sections below are done on Linux. But most aspects are applicable to Windows too.
 
@@ -117,13 +116,13 @@ Linux distribution and kernel often have an effect on different types of workloa
 
 ### Optimize: Establish defaults
 
-Follow default [mmx-node](https://github.com/madMAx43v3r/mmx-node/tree/master#mmx-node) installation for Linux (in this case Ubuntu, with default compiler gcc14). Get mmx-node up and running. Enable timelord in WebGUI, or set `true` in `config/local/timelord` file.
+Follow [mmx-node](https://github.com/madMAx43v3r/mmx-node/tree/master#mmx-node) build from source installation for Linux (in this case Ubuntu, with default compiler gcc14). Get mmx-node up and running. Enable timelord in WebGUI, or set `true` in `config/local/timelord` file. Find and [lock timelord process thread](#isolate-thread) to an E-core (`taskset`).
 
 Let it run for a while. Check average speed in NODE / LOG / TIMELORD tab in WebGUI. With this setup:
 
 | Environment | Measured | Locked Speed | Measured Per Unit |
 | :--- | :--- | :--- | :--- |
-| Ubuntu/gcc14 | 40.40 MH/s | /31 (3.1 GHz) | **1.303** MH/s/0.1GHz |
+| Ubuntu/gcc14 | 43.16 MH/s | /33 (3.3 GHz) | **1.308** MH/s/0.1GHz |
 
 ### Optimize: Compiler
 
@@ -153,9 +152,9 @@ Default Clang19 compile (`./make_devel.sh`):
 
 | Environment | Measured | Locked Speed | Measured Per Unit |
 | :--- | :--- | :--- | :--- |
-| Ubuntu/Clang19 | 40.25 MH/s | /31 (3.1 GHz) | **1.298** MH/s/0.1GHz |
+| Ubuntu/Clang19 | 42.95 MH/s | /33 (3.3 GHz) | **1.301** MH/s/0.1GHz |
 
-Small, but noticeable degrade from gcc14's **1.303** MH/s/0.1GHz. We'll switch back to gcc14 going forward.
+Small, but noticeable degrade from gcc14's **1.308** MH/s/0.1GHz. We'll switch back to gcc14 going forward.
 
 ### Optimize: Compiler options
 
@@ -173,15 +172,7 @@ There are others. Look up optimization in relevant compiler documentation.
 
 _NOTE: When you switch compiler, or compiler options. Always do `./clean_all.sh` before new compile._<br>
 
-### Optimize: Source code
-
-One thing to be aware of is that we want to optimize a tiny part of whole mmx-node. Even a tiny subset of whole timelord logic. The calculation of a VDF stream. Performed through `hash_t TimeLord::compute(...)` (`/src/TimeLord.cpp`) calling `recursive_sha256_ni(...)` (`/src/sha256_ni_rec.cpp`). We do not care about the rest. As long as this part goes as fast as possible. Unless surrounding elements has an effect. Not observed for now.
-
-That part of source code is already written to be fast when translated to binary objects by compiler (inline, intrinsics, asm).
-
-Several iterations were made for it to end up like that. Still, this is the place to adjust source code if you think there is a way to optimize it even more.
-
-### Optimize: Source code (AVX vs SSE4.2)
+### Optimize: Compiler options (AVX vs SSE4.2)
 
 Current default compile combines the usage of SHA extensions and SSE4.2 instructions. Raising the SSE4.2 baseline to AVX instructions gives about ~1% boost on 15th-gen Intel. Has to do with compiler using identical AVX versions of certain SSE4.2 instructions. Though, on 11th-gen Intel this looks to degrade performance (better with SSE4.2).
 
@@ -201,21 +192,68 @@ set_source_files_properties(src/sha256_ni_rec.cpp PROPERTIES COMPILE_FLAGS "/arc
 
 Easier to see location in closed [PR#210](https://github.com/madMAx43v3r/mmx-node/pull/210/files) request.
 
-Small, but real jump from gcc14's **1.303** MH/s/0.1GHz.
+Small, but real jump from gcc14's **1.308** MH/s/0.1GHz:
 
 | Environment | Measured | Locked Speed | Measured Per Unit |
 | :--- | :--- | :--- | :--- |
-| Ubuntu/gcc14 | 40.77 MH/s | /31 (3.1 GHz) | **1.315** MH/s/0.1GHz |
+| Ubuntu/gcc14 | 43.58 MH/s | /33 (3.3 GHz) | **1.320** MH/s/0.1GHz |
 
-_NOTE: For now, official releases have SSE4.2 as baseline._
+_NOTE: For now, official releases will keep having SSE4.2 as baseline._
+
+### Optimize: Source code
+
+One thing to be aware of is that we want to optimize a tiny part of whole mmx-node. Even a tiny subset of whole timelord logic. The calculation of a VDF stream. Performed through `hash_t TimeLord::compute(...)` (`/src/TimeLord.cpp`) calling `recursive_sha256_ni(...)` (`/src/sha256_ni_rec.cpp`). We do not care about the rest. As long as this part goes as fast as possible. Unless surrounding elements has an effect. Not observed for now.
+
+That part of source code is already written to be fast when translated to binary objects by compiler (inline, intrinsics, asm).
+
+Several iterations were made for it to [end up like that](https://github.com/voidxno/fast-recursive-sha256/blob/main/OPTIMIZE.md). Still, this is the place to adjust source code if you think there is a way to optimize it even more.
+
+### Optimize: Source code (architecture)
+
+Although current [sha256_ni_rec.cpp](https://raw.githubusercontent.com/madMAx43v3r/mmx-node/refs/heads/master/src/sha256_ni_rec.cpp) is very fast. Not impossible certain CPU architectures could be faster with code organized other ways. Found that out for Intel 15th-gen E-core. Such specific code will not be implemented directly in mmx-node. Making it public here for others to use.
+
+| Architecture | File | Comment |
+| :--- | :--- | :--- |
+| Intel 15th-gen E-core | [~~sha256_ni_rec.cpp~~](https://raw.githubusercontent.com/voidxno/mmx-node-notes/refs/heads/main/code/architecture/Intel_15th-gen_E-core/sha256_ni_rec.cpp) | _**n/a**, to be **[released soon](https://discord.com/channels/852982773963161650/1026219599311675493/1334279695792869376)**, **~14feb2025**_ |
+
+Download 15th-gen E-core file, overwrite current in mmx-node installation. Update file timestamp, and compile:
+
+```
+touch ./src/sha256_ni_rec.cpp
+./make_devel.sh
+```
+
+Real jump from standard optimized **1.320** MH/s/0.1GHz:
+
+| Environment | Measured | Locked Speed | Measured Per Unit |
+| :--- | :--- | :--- | :--- |
+| Ubuntu/gcc14 | 44.60 MH/s | /33 (3.3 GHz) | **1.351** MH/s/0.1GHz |
+
+### Optimize: Isolate thread
+
+Timelord logic has 1x process thread. It wants 100% of 1x CPU core to calculate VDF stream. Goal is to create an environment that makes this 1x process thread run with high GHz continuously.
+
+One way, and valid strategy, is to let the OS process scheduler do its job (Linux or Windows). Distribute and use resources as best possible, depending on requirements and state of system. Maybe tune some aspects of OS, together with BIOS adjustments to clock CPU as high as possible. Gives great results. All modern CPUs have logic to boost individual CPU cores in combination with OS scheduler, power management and other logic.
+
+Another, more manual way, is to dedicate a specific CPU core to the 1x timelord process thread. Locking OS and other processes away from it. In this case an Intel CPU with 8x P-cores, numbered 0 to 7. With E-cores following after that. Going to dedicate E-core 8 to timelord process thread. One way to achieve it (Linux, Ubuntu):
+
+* Force OS process scheduler to not use core 8. Add `isolcpus=8` to `GRUB_CMDLINE_LINUX` (`/etc/default/grub`). Easily observed through `htop` and CPU core utilization.
+* When timelord is up and running, you should have 1x process thread at 99/100% with command name of 'TimeLord':<br>
+`ps -A -T -o tid,comm,pcpu | grep 'TimeLord'`<br>
+You'll get two entries. Last one is the 99/100% creating VDF stream. Can also find it with `htop`. Let's say it have pid(tid) 5122. Assign it to the isolated CPU core:<br>
+`taskset -cp 8 5122`<br>
+Check result through `htop`. Should have core 8 at 100% all the time through creation of VDF stream.
+
+Also possible to isolate several E-cores and assign the process to all of them. Let's say we want a whole E-core cluster, 4x E-cores.
+Syntax becomes `isolcpus=8,9,10,11` and `taskset -cp 8-11 5122`. How OS process scheduler moves, or not, the process around those E-cores. Not sure. Need to experiment yourself.
 
 ### Optimize: CPU speed
 
-At this stage we know what to expect for each 0.1 GHz, **1.315** MH/s. All testing we have observed have given linear increase, given CPU GHz. Now it is time to clock CPU as high as possible.
+At this stage we know what to expect for each 0.1 GHz, **1.351** MH/s. All testing we have observed have given linear increase, given CPU GHz. Now it is time to clock CPU core as high as possible.
 
-_NOTE: Optimize and overclock at your own risk._
+_NOTE: Optimize and **overclock at your own risk**._
 
-First a boring observation. Many elements surrounding raw GHz of CPU cores have been tested:
+First a boring observation. Many elements surrounding raw GHz of CPU core have been tested:
 
 * RAM type/speed/latency/bandwidth
 * HyperThreading on/off
@@ -225,46 +263,43 @@ First a boring observation. Many elements surrounding raw GHz of CPU cores have 
 * CPU L1/L2/L3 cache size
 * CPU core-to-core latency
 
-Nothing looks to affect timelord speed, except CPU core clock (GHz). Remember, timelord logic for creation of VDF streams is very small. Not much outside a few instructions repeated in a CPU core.
+Nothing looks to affect timelord speed, except CPU core clock (GHz). Remember, timelord logic for creation of VDF stream is very small. Not much outside a few instructions repeated in a CPU core.
 
-Timelord logic has 3x process threads. Each wants 100% of 1x CPU core, to calculate a VDF stream. Goal is to create an environment that makes these 3x process threads run with high GHz continuously.
-
-One way, and valid strategy, is to let the OS process scheduler do its job (Linux or Windows). Distribute and use resources as best possible, depending on requirements and state of system. Maybe tune some aspects of OS, together with BIOS adjustments to clock CPU as high as possible. Gives great results. All modern CPUs have logic to boost individual CPU cores in combination with OS scheduler, power management and other logic.
-
-Another, more manual way, is to dedicate specific CPU cores to the 3x timelord process threads. Locking OS and other processes away from them. In this case an Intel CPU with 8x P-cores, numbered 0-7. With E-cores following after that. Going to dedicate E-cores 8,9,10 to timelord process threads. One way to achieve it (Linux, in this case Ubuntu):
-
-
-* Force OS process scheduler to not use core 8,9,10. Add `isolcpus=8,9,10` to `GRUB_CMDLINE_LINUX` (`/etc/default/grub`). Easily observed through `htop` and CPU core utilization.
-* When timelord up and running, you should have 5x process threads with command name of 'TimeLord':<br>
-`ps -A -T -o tid,comm,pcpu | grep 'TimeLord'`<br>
-In practice, the three last are the 100% CPU creating VDF stream process threads. Can also find them with `htop`. Let's say they have pid(tid) 5111, 5112, 5113. Assign each of them an isolated CPU core:<br>
-`taskset -cp 8 5111`<br>
-`taskset -cp 9 5112`<br>
-`taskset -cp 10 5113`<br>
-Check result through `htop`. Should have cores 8,9,10 at 100% all the time through the 3x VDF creation streams.
-
-In previous CPU generations we disabled P-core hyperthreading and the E-cores themselves. Was no penalty observed on timelord speed. Less complications, more overclocking potential. In this case, if motherboard supports it. Manually clock P-cores lower (GHz), and as high as possible for E-cores.
+In previous CPU generations we disabled P-core hyperthreading and the E-cores themselves. Was no penalty observed on timelord speed. Less complications, more overclocking potential. In this case, if motherboard supports it. Manually clock P-cores lower (GHz), and as high as possible for E-core(s).
 
 Now it is a game of getting highest possible GHz, while keeping CPU cool and stable.
 
-It is possible to be fastest timelord, produce VDF for block being created, with only 2x VDF streams (option in SETTINGS). No timelord rewards will be given, blockchain still 100% operational.
+### Optimize: CPU speed (Intel 15th-gen)
 
-Mentioned because some CPUs boosts (GHz) 2x favored cores higher than others, if workload is optimal. Usually these 2x favored cores have higher overclock potential. By adding the third VDF stream for on-chain timelord rewards, 3x high-GHz cores are needed. You might be able to clock 2x cores higher than 3x, no rewards. Choices, choices.
+Currently it looks like E-cores on Intel's 15th-gen are able to overlock to between 5.3 to 5.5 GHz. Depending on luck of draw of CPU quality. Tough, are **strong indications of rapid silicon degradation** at those speeds.
+
+YOU need to decide if worth it. **Overclock at your own risk, CPU can degrade**.
 
 ## Fastest TimeLord
 
-First. Timelord rewards in testnets are not incentivized. Unlike block wins from testnet8, and later. Basically, no timelord rewards from testnets will transfer to mainnet.
+On-chain timelord rewards was introduced with testnet10, and further refined with mainnet-rc (release candidate). Now part of blockchain logic. Before that, a temporary centralized solution existed.
 
-On-chain timelord rewards was introduced with testnet10. Now part of blockchain logic. Before that, a temporary centralized solution existed.
+How do you know if you are fastest timelord. Ultimate indicator is very easy. You have a wallet address set up as 'TimeLord Reward Address' in SETTINGS in WebGUI. Timelord rewards will show up as `0.2 MMX` of type `VDF_REWARD`, every 20th block (...00,20,40,60,80).
 
-How do you know if you are fastest timelord. Ultimate indicator is very easy. There is a wallet address set up as 'TimeLord Reward Address' target in SETTINGS in WebGUI. Timelord rewards will show up as `0.01 MMX` of type `VDF_REWARD`. Not necessarily all blocks. Depends on farmer verifying timelord reward, if close to 5sec verify VDF limit.
+Another indicator is looking for `Our VDF forked from the network, restarting` messages in NODE / LOG / TIMELORD tab in WebGUI.
+Unless it goes away, you are probably not fastest timelord.
 
-Another indicator is looking for `Broadcasting VDF for height x` messages in NODE / LOG / ROUTER tab in WebGUI. Not given you are the fastest timelord. But you are close to the threshold, and broadcasting VDF.
+Overtaking as fastest timelord is not instant. Unless current fastest timelord outright stops, crashes, or new one is faster by a good margin. Your timelord starts behind because of network and verify VDF latency. Not easy to quantify given internet itself, other nodes and decentralized logic. Will help having a fast VDF verify (GPU). Is where your timelord starts calculating its VDF stream from.
 
-Overtaking as fastest timelord is usually not instant. Unless current fastest timelord outright stops, or new one is faster by a good margin. Your timelord starts behind because of network and verify VDF latency. Not easy to quantify given internet itself and other nodes. Will not hurt having a fast VDF verify at start (GPU/iGPU). Is where your timelord starts calculating its VDF streams from. If you are faster (MH/s), should get ahead in the end.
-
-To illustrate. With a previous test environment, running +0.2 MH/s over perceived speed of fastest timelord (network VDF speed). It took a few minutes to get first timelord reward, overtaking as fastest timelord. Verify VDF (not a fast GPU) was 2.5sec at the time. Took about 36 blocks (6min) to overtake.
+Still early days. We do not know yet how people will evaluate risk, cost and rewards for running fastest timelord. Run fast, crash often and degrade CPU. Or at the edge, still stable, taking over when fastest crash.  Will pattern stabilize, or be random.
 
 ## Feedback
 
 Please contradict findings above, or tell of new ones. Use [`#mmx-timelord`](https://discord.com/channels/852982773963161650/1026219599311675493) channel on Discord.
+
+## Donation
+
+If you find information useful, donations are welcome:
+
+```
+BTC: bc1qtl00g8lctmuud72rv5eqr6kkpt85ws0t2u9s8d
+ETH: 0x5fA8c257b502947A65D399906999D4FC373510B5
+MMX: mmx1pk95pv4lj5k3y9cwxzuuyznjsgdkqsu7wkxz029nqnenjathtv7suf9qgc
+XCH: xch1rk473wu3yqlxyyap4f4fhs8knzf4jt6aagtzka0g24hjgskmlv7qcme9gt
+KAS: kaspa:qqjrwh00du33v4f78re4x3u50420fcvemuu3ye3wy2dhllxtjlhagf04g97hj
+```
