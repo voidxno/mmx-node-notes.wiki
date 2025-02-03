@@ -281,9 +281,6 @@ On-chain timelord rewards was introduced with testnet10, and further refined wit
 
 How do you know if you are fastest timelord. Ultimate indicator is very easy. You have a wallet address set up as 'TimeLord Reward Address' in SETTINGS in WebGUI. Timelord rewards will show up as `0.2 MMX` of type `VDF_REWARD`, every 20th block (...00,20,40,60,80).
 
-Another indicator is looking for `Our VDF forked from the network, restarting` messages in NODE / LOG / TIMELORD tab in WebGUI.
-Unless it goes away, you are probably not fastest timelord.
-
 Overtaking as fastest timelord is not instant. Unless current fastest timelord outright stops, crashes, or new one is faster by a good margin. Your timelord starts behind because of network and verify VDF latency. Not easy to quantify given internet itself, other nodes and decentralized logic. Will help having a fast VDF verify (GPU). Is where your timelord starts calculating its VDF stream from.
 
 Still early days. We do not know yet how people will evaluate risk, cost and rewards for running fastest timelord. Run fast, crash often and degrade CPU. Or at the edge, still stable, taking over when fastest crash.  Will pattern stabilize, or be random.
