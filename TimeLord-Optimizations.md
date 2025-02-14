@@ -212,9 +212,9 @@ Several iterations were made for it to [end up like that](https://github.com/voi
 
 Although current [sha256_ni_rec.cpp](https://raw.githubusercontent.com/madMAx43v3r/mmx-node/refs/heads/master/src/sha256_ni_rec.cpp) is very fast. Not impossible certain CPU architectures could be faster with code organized other ways. Found that out for Intel 15th-gen E-core. Such specific code will not be implemented directly in mmx-node. Making it public here for others to use.
 
-| Architecture | File | Comment |
-| :--- | :--- | :--- |
-| Intel 15th-gen E-core | [~~sha256_ni_rec.cpp~~](https://raw.githubusercontent.com/voidxno/mmx-node-notes/refs/heads/main/code/architecture/Intel_15th-gen_E-core/sha256_ni_rec.cpp) | _**n/a**, to be **[released soon](https://discord.com/channels/852982773963161650/1026219599311675493/1334279695792869376)**, **~14feb2025**_ |
+| Architecture | File |
+| :--- | :--- |
+| Intel 15th-gen E-core | [sha256_ni_rec.cpp](https://raw.githubusercontent.com/voidxno/mmx-node-notes/refs/heads/main/code/architecture/Intel_15th-gen_E-core/sha256_ni_rec.cpp) |
 
 Download 15th-gen E-core file, overwrite current in mmx-node installation. Update file timestamp, and compile:
 
