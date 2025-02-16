@@ -65,7 +65,7 @@ _NOTE: Optimize and overclock at your own risk._
 ### Test Environment
 
 **CPU:** Intel Ultra 200S series, 265K (15th-gen, Arrow Lake)<br>
-**GPU:** Nvidia RTX 3050 8GB (GA106)<br>
+**GPU:** Nvidia RTX 4060 Ti 8GB (AD106)<br>
 **OS:** Ubuntu 24.10 (Oracular Oriole)<br>
 **OS:** Windows 10 (22H2)<br>
 **mmx-node:** v1.1.7 (+ [AVX](#optimize-compiler-options-avx-vs-sse42), + [optimized code](#optimize-source-code-architecture))
@@ -284,6 +284,13 @@ How do you know if you are fastest timelord. Ultimate indicator is very easy. Yo
 Overtaking as fastest timelord is not instant. Unless current fastest timelord outright stops, crashes, or new one is faster by a good margin. Your timelord starts behind because of network and verify VDF latency. Not easy to quantify given internet itself, other nodes and decentralized logic. Will help having a fast VDF verify (GPU). Is where your timelord starts calculating its VDF stream from.
 
 Still early days. We do not know yet how people will evaluate risk, cost and rewards for running fastest timelord. Run fast, crash often and degrade CPU. Or at the edge, still stable, taking over when fastest crash.  Will pattern stabilize, or be random.
+
+### Optimize: VDF verify (GPU)
+
+This article is mostly about optimizing your local timelord speed, VDF create on CPU. From whitepaper (quote):
+> _In the best case, the latency to receive a block is around 100 ms. While the fastest VDF verification is currently around 200 ms, using 40 series NVIDIA GPUs with high clocks. That means a timelord trying to gain the lead would have to be around 3% faster._
+
+As told, many variables in play. Network latency, node reputation, so on. **Another aspect you can optimize locally** is **latency of VDF verify**. Get it as low as possible. For a reference, my RTX 4060 Ti, with fastest timelord at ~72.5 MH/s. Have ~0.257 sec VDF verify.
 
 ## Feedback
 
