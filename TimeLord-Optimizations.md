@@ -90,7 +90,7 @@ Intel 15th-gen (v1.1.7, + [AVX](#optimize-compiler-options-avx-vs-sse42), + [opt
 | :--- | :--- | :--- | :--- |
 | Ubuntu/gcc14 | 44.60 MH/s | /33 (3.3 GHz) | **1.351** MH/s/0.1GHz |
 | Ubuntu/Clang19 | 44.28 MH/s | /33 (3.3 GHz) | **1.342** MH/s/0.1GHz |
-| Windows/VC++ | tbd MH/s | /33 (3.3 GHz) | **tbd** MH/s/0.1GHz |
+| Windows/VC++ | 41.49 MH/s | /33 (3.3 GHz) | **1.257** MH/s/0.1GHz |
 
 These numbers represent absolute speed per 0.1 GHz, given the environment and tuning. Easy to compare against yourself or others. Top speed after that is dependent on how high you can clock 1x CPU core (more on that [later](#optimize-cpu-speed)). In this case, 1x E-core stable at **4.6** GHz, would give a timelord speed of ~**62.2** MH/s.
 
