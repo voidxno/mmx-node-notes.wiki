@@ -208,6 +208,10 @@ That part of source code is already written to be fast when translated to binary
 
 Several iterations were made for it to [end up like that](https://github.com/voidxno/fast-recursive-sha256/blob/main/OPTIMIZE.md). Still, this is the place to adjust source code if you think there is a way to optimize it even more.
 
+To illustrate, the following file [sha256_ni_rec_sample.cpp](https://raw.githubusercontent.com/voidxno/mmx-node-notes/refs/heads/main/code/optimize/sample/sha256_ni_rec_sample.cpp) contains 5x optimization samples related to static 32 bytes nature of implementation. Intel 15th-gen E-core architecture edition below implements `SAMPLE02` and `SAMPLE04`. If all 5x had been used, reduced effect. Though, would then be possible to remove data for index `8-15` in `K64` array. Independent of that, possible to remove, rearrange variables and order of lines. While still maintaining algorithm.
+
+End result is what counts. However you would like the code to look, and what you think works. You are a slave to compiler optimizing code presented. Unless you really want to dig into source code, use architecture edition below.
+
 ### Optimize: Source code (architecture)
 
 Although current [sha256_ni_rec.cpp](https://raw.githubusercontent.com/madMAx43v3r/mmx-node/refs/heads/master/src/sha256_ni_rec.cpp) is very fast. Not impossible certain CPU architectures could be faster with code organized other ways. Found that out for Intel 15th-gen E-core. Such specific code will not be implemented directly in mmx-node. Making it public here for others to use.
