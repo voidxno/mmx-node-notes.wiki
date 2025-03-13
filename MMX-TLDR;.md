@@ -28,7 +28,6 @@ What is the [MMX blockchain](https://mmx.network/) ?
 
 Native L1 blockchain logic, without any L2 scaling.
 
-
 | | MMX | Bitcoin | Ethereum | Chia |
 | :--- | :--- | :--- | :--- | :--- |
 | Consensus | [PoST](## "Proof of Space and Time") | [PoW](## "Proof of Work") | [PoS](## "Proof of Stake") | [PoST](## "Proof of Space and Time") |
@@ -37,10 +36,13 @@ Native L1 blockchain logic, without any L2 scaling.
 | Smart Contracts (VM) | Yes | No | Yes | Yes |
 | Feature Rich (L1) | Yes | No | Basic | Yes |
 
-Decentralized:
-- **Ethereum**: Less decentralized. Staking concentrated at a few large pools, and staking requirement for running a validator.
-- **XRP**: Not truly decentralized. Centralized list of approved validators, and concentrated token distribution to a few entities.
-- **Solana**: Not truly decentralized. High hardware and internet requirements for validators, large staking pools, token distribution.
+Decentralization:
+
+- **Ethereum**: Less decentralized. Staking concentrated, staking requirement for validators.
+- **XRP**: Not truly decentralized. Centralized approved validators, token distribution.
+- **Solana**: Not truly decentralized. Staking concentrated, token distribution, validator requirements.
+
+If needed, **MMX** is a solid foundation for any L2 solution.
 
 ## History
 
@@ -51,9 +53,8 @@ Decentralized:
 ## Tokenomics
 
 - Detailed info in [whitepaper](https://docs.mmx.network/MMX_Whitepaper_290125.pdf)
-- No pre-mine, no pre-farm
-- Incentivized testnets, open to everyone
-- Transparently written on mainnet genesis, [records](https://github.com/madMAx43v3r/mmx-node/tree/master/data) on Github
+- No pre-mine, no pre-farm, public incentivized testnets
+- Transparently written on mainnet genesis, [records](https://github.com/madMAx43v3r/mmx-node/tree/master/data) on GitHub
 - Majority to farmers, +99%, not developers, with &lt;1% of netspace
 
 ## Resources
