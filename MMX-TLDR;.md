@@ -1,6 +1,4 @@
-_**[ DRAFT/REVIEW - 13mar2025 ]**_
-
-What is the [MMX blockchain](https://mmx.network/) ?
+What is the **[MMX blockchain](https://mmx.network/)** ?
 
 ## TLDR;
 
@@ -14,7 +12,7 @@ What is the [MMX blockchain](https://mmx.network/) ?
 - Security by **Proof of Space and Time** (**PoST**)
   - **More energy efficient** than Proof of Work (PoW)
   - **More decentralized** than Proof of Stake (PoS)
-- **Feature rich** compatible L1 on-chain logic
+- **Feature rich** compatible **L1 on-chain logic**
   - Enhancing proven logic, and creating new
   - High-level VM for Smart Contracts
   - Smart Contract offer trading, fixed price, OTC
@@ -36,7 +34,7 @@ Native L1 blockchain logic, without any L2 scaling.
 | Smart Contracts (VM) | Yes | No | Yes | Yes |
 | Feature Rich (L1) | Yes | No | Basic | Yes |
 
-Decentralization:
+Decentralization, or not:
 
 - **Ethereum**: Less decentralized. Staking concentrated, staking requirement for validators.
 - **XRP**: Not truly decentralized. Centralized approved validators, token distribution.
