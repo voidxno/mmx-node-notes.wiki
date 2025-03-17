@@ -6,7 +6,7 @@ If you want to contribute by running one, check [requirements](#requirements) be
 
 No more is needed. Standard Linux compile and Windows binaries gives good performance for a timelord. Unless you want to optimize for fastest timelord, or the fun of it.
 
-_**IMPORTANT:**_ _Trying to be fastest TimeLord is not easy. YOU need to decide if worth it. **Overclock at your own risk, CPU can degrade**. Information shared here, is to **best of my knowledge as of Jan2025**._
+_**IMPORTANT:**_ _Trying to be fastest TimeLord is not easy. YOU need to decide if worth it. **Overclock at your own risk, CPU can degrade**. Information shared here, is to **best of my knowledge as of Mar2025**._
 
 ## TLDR;
 
@@ -100,11 +100,11 @@ Testing of AMD Zen4-core (7000-series), and Zen5-core (9000-series) gives **0.75
 
 Intel's 15th-gen E-cores efficiency increase was a surprise (1.352, vs 0.975 before). Making it the best known choice for now. Previous generations had Intel/AMD much closer (for this specific use-case). In the end, an overclocking race.
 
-Fastest timelord speeds observed on testnets (as of **Jan2025**):
+Fastest timelord speeds observed on testnets (as of **Mar2025**):
 
 | Continuous | Peak |
 | :--- | :--- |
-| ~**72.0** MH/s | ~**72.7** MH/s |
+| ~**74.5** MH/s | ~**75.2** MH/s |
 
 ### Linux or Windows
 
