@@ -12,6 +12,7 @@ What is the **[MMX blockchain](https://mmx.network/)** ?
 - Security by **Proof of Space and Time** (**PoST**)
   - **More energy efficient** than Proof of Work (PoW)
   - **More decentralized** than Proof of Stake (PoS)
+  - High-power once, low-power decentralized thereafter
 - **Feature rich** compatible **L1 on-chain logic**
   - Enhancing proven logic, and creating new
   - High-level VM for Smart Contracts
