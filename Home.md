@@ -2,6 +2,7 @@ A few notes I made related to the [MMX blockchain](https://github.com/madMAx43v3
 
 - &#x1F517; [MMX TLDR;](https://docs.mmx.network/articles/general/mmx-tldr/)
 - &#x1F5DC; [Plot format](https://docs.mmx.network/articles/plotting/plot-format/)
+- &#x1F5DC; [Plot size](https://docs.mmx.network/articles/plotting/plot-size/)
 - &#x23F1; [TimeLord Optimizations](https://docs.mmx.network/articles/timelord/timelord-optimizations/)
 - &#x23F1; [TimeLord Predictions](https://docs.mmx.network/articles/timelord/timelord-predictions/)
 - &#x1F4B3; [Wallets, mnemonic and passphrase](https://docs.mmx.network/articles/wallets/wallets-mnemonic-passphrase/)
